@@ -7,7 +7,7 @@
 
 **Branch:** part4-3
 
-**Submission Commit SHA:** Pending final commit.
+**Submitted Version Commit SHA:** 4adfada6faaecb1ac54cc9253e8085fbb89c51f7
 
 ## 1. Project Overview
 
