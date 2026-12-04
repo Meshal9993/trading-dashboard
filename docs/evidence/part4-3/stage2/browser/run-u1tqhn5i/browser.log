@@ -1,0 +1,13 @@
+Chrome debugging target ready after 719 ms.
+[]
+file:///Users/alqufaidi/Desktop/trading-dashboard/backend/tests/evidence/stage2_browser.mjs:134
+  if (exceptionDetails) throw new Error(exceptionDetails.exception?.description ?? exceptionDetails.text)
+                              ^
+
+Error: Error: Missing Short SMA period input in .sma-periods
+    at <anonymous>:6:23
+    at <anonymous>:10:3
+    at page (file:///Users/alqufaidi/Desktop/trading-dashboard/backend/tests/evidence/stage2_browser.mjs:134:31)
+    at async file:///Users/alqufaidi/Desktop/trading-dashboard/backend/tests/evidence/stage2_browser.mjs:193:3
+
+Node.js v24.22.3

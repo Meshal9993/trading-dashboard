@@ -1,0 +1,23 @@
+{
+  "result": "PASS",
+  "snapshot_candles": 5,
+  "raw_arrivals_after_later_quote": 11,
+  "valid_decisions": 1,
+  "vision_statuses": [
+    "valid",
+    "provider_unavailable"
+  ],
+  "chat_messages": 5,
+  "png_sha256": "9c126fea018ec4fbe95450bc01a484646c14fc94dec75f27f687badfbc3b70e8",
+  "png_dimensions": {
+    "width": 1296,
+    "height": 556
+  },
+  "png_metadata_matches_snapshot": true,
+  "browser_png_matches_sqlite_blob": true,
+  "orders": 0,
+  "fills": 0,
+  "pnl_entries": 0,
+  "cash_micros": 1000000000,
+  "shares": 0
+}

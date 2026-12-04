@@ -1,0 +1,9 @@
+
+DevTools listening on ws://127.0.0.1:51169/devtools/browser/cf1c739f-ac27-4057-be2d-ebcd70496cef
+Trying to load the allocator multiple times. This is *not* supported.
+[11139:737356:1203/174854.501414:ERROR:ui/display/mac/cv_display_link_mac.mm:191] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[11139:737442:1203/174854.501668:ERROR:ui/display/mac/cv_display_link_mac.mm:191] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[11139:737356:1203/174854.502276:ERROR:ui/display/mac/cv_display_link_mac.mm:191] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[11139:737442:1203/174854.502316:ERROR:ui/display/mac/cv_display_link_mac.mm:191] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[11139:737356:1203/174854.502506:ERROR:ui/display/mac/cv_display_link_mac.mm:191] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[11139:737442:1203/174854.502549:ERROR:ui/display/mac/cv_display_link_mac.mm:191] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670

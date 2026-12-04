@@ -1,0 +1,68 @@
+{
+  "result": "PASS",
+  "raw_source_fields_source_and_receipt_times_preserved": true,
+  "receipt_order_preserved": true,
+  "raw_arrivals": 15,
+  "regular_session_prefix": 7,
+  "frozen_relevant_receipts": 6,
+  "completed_candles": 4,
+  "sma_batch_incremental_identical": true,
+  "sma": {
+    "crossover": null,
+    "long": 348.60833333333335,
+    "long_period": 3,
+    "short": 348.8375,
+    "short_period": 2
+  },
+  "snapshot_digest_and_python_review_validation": "PASS",
+  "png_metadata_matches": true,
+  "png_dimensions": {
+    "width": 582,
+    "height": 478
+  },
+  "png_bytes": 40287,
+  "png_sha256": "6984368088b7f2efe7d52f7614a42b7c5633016fab14eecf03cd8e3f0d8cfbeb",
+  "restart_reopen_matches": true,
+  "bot_start_status": 409,
+  "bot_rejection": "verification_mode",
+  "counts_before": {
+    "raw_observations": 15,
+    "observation_arrivals": 15,
+    "decision_snapshots": 1,
+    "ai_decisions": 0,
+    "paper_orders": 0,
+    "paper_fills": 0,
+    "paper_pnl_history": 0,
+    "bot_runs": 0
+  },
+  "counts_after": {
+    "raw_observations": 15,
+    "observation_arrivals": 15,
+    "decision_snapshots": 1,
+    "ai_decisions": 0,
+    "paper_orders": 0,
+    "paper_fills": 0,
+    "paper_pnl_history": 0,
+    "bot_runs": 0
+  },
+  "cash_micros": 1000000000,
+  "shares": 0,
+  "quota": {
+    "enabled": true,
+    "run_id": "ba987186-585e-4058-9a50-026dcc1d0b1c",
+    "budget_usd": "1",
+    "accounted_usd": "0",
+    "remaining_usd": "1",
+    "nonvoice_attempts": 0,
+    "voice_attempts": 0,
+    "active": false,
+    "requests": []
+  },
+  "private_database_unchanged": true,
+  "report_unchanged": true,
+  "protected_branch_heads_unchanged": true,
+  "credential_not_in_evidence": true,
+  "paid_calls": 0,
+  "voice_sessions": 0,
+  "servers_and_browser_stopped": true
+}

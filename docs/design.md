@@ -679,3 +679,203 @@ target before loading the dashboard. Application checks retain their existing
 immediately. The normal temporary profile, sandbox, offline fixtures, and
 process cleanup remain in use. Artifacts include the Chrome executable/version,
 startup timing, and complete stderr for diagnosing runner failures.
+
+## Part 4.3 Stage 1: decision evidence
+
+`Database.initialize()` additively creates the following tables alongside the
+existing observation and simulated-account tables. It preserves their records.
+The authoritative DDL is `backend/app/db/decisions.py`.
+
+| Table | Columns and constraints |
+| --- | --- |
+| `decision_snapshots` | `snapshot_id` TEXT primary key; `created_at` TEXT UTC; `symbol` TEXT restricted to AAPL; `account_id` TEXT foreign key to `paper_accounts`; `payload_json` TEXT canonical frozen evidence |
+| `ai_decisions` | `decision_id` TEXT UUID primary key; nullable `snapshot_id` foreign key; `created_at`, `provider`, `model`, `status`, `explanation`; nullable `action`, integer `quantity`, `provider_explanation`, `evidence_reference`, `provider_output_json`; required `validation_errors_json` |
+
+Account/time and snapshot/time indexes support inspecting the audit trail. Both
+tables reject UPDATE, DELETE and insertion over an existing primary key using
+SQL triggers. The insertion guard also blocks SQLite `INSERT OR REPLACE` when
+recursive delete triggers are disabled. Repository snapshot retries return the
+existing identical payload; conflicting content under the same ID is rejected.
+Application immutability assumes the database schema and triggers remain intact.
+
+The snapshot ID is `ds_` followed by the SHA-256 digest of the canonical context
+before adding the ID. The payload includes creation/expiry/as-of times, account
+mode and state, timeframe, configured order size, candle history and metadata,
+SMA points/crossover, source observations and receipt-prefix boundary. Creation
+time participates in the hash, so this is stable record identity rather than
+cross-clock request deduplication. JSON copies are returned to callers; modifying
+one cannot change persisted evidence.
+
+Snapshot creation reads account, orders/P&L and the raw journal inside one short
+`BEGIN IMMEDIATE` transaction and saves the evidence before any provider call.
+The model receives a detached copy. Later observations and identifiable
+corrections may affect a newly created snapshot, never a previously saved one.
+Unknown volume remains null; candle objects retain exactly timestamp/OHLC/volume
+and store coverage/completion in separate metadata.
+
+`status` distinguishes `valid`, `invalid_output`, `invalid_decision`,
+`stale_snapshot`, `missing_market_data`, `missing_account`, `missing_snapshot`,
+`incomplete_snapshot`, `provider_unavailable`, and `provider_timeout`. Context
+failures can have a null snapshot reference when no eligible snapshot exists.
+Normal request-schema errors return FastAPI validation errors before a decision
+is created. Audit responses separate backend evidence-based explanations from
+untrusted provider explanations; provider output is JSON-bounded for auditing.
+Provider exception strings are not exposed.
+
+All Stage 1 results are `read_only: true`, `execution_eligible: false`. The only
+writes in this pipeline are evidence/audit inserts. The existing independent
+feed, manual paper orders and valuation workers retain their earlier behavior.
+See [the pipeline](design-pipeline.md#part-43-stage-1--analysis-only-decisions)
+for eligibility, provider configuration and clock rules.
+
+## Part 4.3 Stage 2: chart and chat audit evidence
+
+`backend/app/db/ai_interactions.py` additively creates two append-only tables.
+It leaves the Stage 1 decision tables and all trading records intact.
+
+| Table | Stored evidence |
+| --- | --- |
+| `ai_vision_analyses` | `analysis_id` primary key, nullable `snapshot_id` foreign key, UTC `created_at`, canonical `payload_json`, optional `image_png` BLOB |
+| `ai_chat_messages` | `message_id` primary key, nullable `snapshot_id` foreign key, UTC `created_at`, canonical `payload_json` |
+
+Both tables have snapshot/time indexes and reject UPDATE, DELETE and replacement
+of an existing ID. Failure records may lack a snapshot reference when the
+requested snapshot does not exist. Vision JSON includes the original requested
+ID, provider/model, named answers, interpretation, verified facts, status/errors,
+PNG SHA-256, dimensions and retrievable image URL when a valid image was saved.
+Chat JSON includes the question, linked evidence IDs, validated references,
+backend-grounded answer and separately labeled provider interpretation. Neither
+table grants execution eligibility.
+
+Vision accepts only bounded non-interlaced 8-bit RGB/RGBA PNG data URLs. Validation
+checks the signature, chunk order/lengths/CRC, dimensions, decompressed scanline
+size/filter types, image ending and embedded `TradingDashboardSnapshot` metadata.
+The metadata must match the saved `snapshot_id`, symbol, timeframe, `as_of` and
+selected candle timestamp. The server stores image bytes in SQLite and serves
+them as `image/png` with `nosniff` and `no-store`; it does not accept filesystem
+paths or fetch image URLs. The PNG is capped at 2 MiB, each dimension at 4,096,
+decompressed scanlines at 32 MiB and the vision request body at 3 MiB.
+
+These checks establish bounded readability and declared snapshot provenance,
+not proof that arbitrary client-supplied pixels depict those facts. The actual
+workstation renderer verifies frozen data before exporting it; browser evidence
+checks that route separately. The default vision mock uses the supplied frozen
+facts and cannot evaluate image semantics. See
+[the Stage 2 pipeline](design-pipeline.md#part-43-stage-2--frozen-vision-and-grounded-chat).
+
+## Part 4.3 Stage 3: review audit
+
+`REVIEW_SCHEMA` additively initializes two tables after the existing decision and
+vision/chat schema. Earlier observation, account and decision records are not
+rewritten.
+
+| Table | Fields and constraints |
+| --- | --- |
+| `decision_review_claims` | `decision_id` primary key/FK to `ai_decisions`; unique `review_id`; nullable `vision_id`; UTC `created_at`; canonical `payload_json` with the original analyst record and role identity |
+| `decision_reviews` | `review_id` primary key/FK to its claim; unique `decision_id` FK to the analyst; nullable snapshot FK; UTC `completed_at`; canonical final `payload_json` |
+
+Both tables reject UPDATE, DELETE and replacement through either unique ID.
+`BEGIN IMMEDIATE` serializes claim creation and finalization; no write transaction
+spans a provider await. Identical duplicate requests return the same final audit.
+In-flight or changed-evidence requests return 409. Finalization checks for an
+existing result so a late provider reply cannot overwrite a recovered
+interruption. An unfinished claim is finalized as interrupted/rejected at the
+next single-worker startup; the provider is never automatically recalled.
+
+Final JSON retains the original analyst proposal/output and provider/model,
+snapshot/vision IDs, reviewer provider/model and bounded raw response, strict
+verdict/reason/explanation, timestamps, evidence image digest/named answers,
+review-context digest, Python errors, rejection reasons and final status.
+Reviewer vetoes are separate from Python errors: a veto may accompany
+`python_validation.valid=true`, while the final status remains rejected.
+Interrupted recovery records `reviewer.called=null` because actual provider
+receipt cannot be established after a crash. No approval authorizes execution.
+
+The original `ai_decisions` row remains immutable. Its GET response may include
+the completed review as an additive envelope field. The same saved snapshot,
+analyst ID and optional vision PNG are reused rather than recaptured from live
+state. See [the review pipeline](design-pipeline.md#part-43-stage-3--independent-review).
+
+## Part 4.3 Stage 4: simulated bot ledger
+
+`BOT_SCHEMA` additively initializes the following tables after paper trading,
+snapshots, interactions and reviews. It does not replace recorded observations,
+manual orders or existing decision evidence.
+
+| Table | Identity and purpose |
+| --- | --- |
+| `bot_runs` | UUID primary key, unique original Start request, account FK, strategy/configuration, generation, running/stopped state, start/stop times and completed-candle boundary |
+| `bot_start_requests` | UUID request primary key, run FK and exact configuration; repeated compatible Start requests resolve to their original run |
+| `bot_steps` | UUID primary key; run/account/snapshot/vision/decision/review/order references, candle timestamp, state, action/reason, queued sequence, resulting account JSON; unique `(account_id,strategy,symbol,timeframe,candle_timestamp)` |
+| `bot_order_links` | Paper order primary key, unique step FK, run/generation, frozen evidence references and durable queued-arrival boundary |
+| `bot_events` | Monotonic audit ID, run/step FKs, event kind, UTC time and canonical JSON payload |
+
+A partial unique index permits only one running bot per account. The strategy
+identity includes the SMA algorithm version and short/long periods. Order sizing
+is recorded in the run, but changing it does not permit reprocessing an already
+claimed candle with the same strategy. Runs and steps are current-state views;
+their transitions are recorded in append-only events. Events, Start identities
+and order links reject UPDATE, DELETE and replacement through either unique ID.
+As elsewhere, immutability assumes schema/triggers remain intact.
+
+Short `BEGIN IMMEDIATE` transactions serialize claims, Stop and order submission.
+No transaction spans a model await. An order and its bot ownership link are
+committed together. The shared paper executor rechecks ownership/Stop/evidence
+in the raw-observation transaction; fill, cash/shares, P&L and bot outcome/account
+audit commit together or all roll back. Rejections and cancellations retain
+their reasons. Manual orders have no bot link and retain existing behavior.
+
+Backend startup stops unfinished runs, rejects their pending orders and records
+interrupted analysis without reissuing an uncertain provider call. Completed
+fills and unique candle claims survive. See [the Stage 4 pipeline](design-pipeline.md#part-43-stage-4--automated-simulated-trading).
+
+## Part 4.3 Stage 5: voice evidence
+
+The additive voice schema writes only its own evidence and lifecycle tables.
+The service reads saved decisions/account records directly and has no paper
+execution service dependency.
+
+| Table | Stored fields |
+| --- | --- |
+| `voice_sessions` | Client-reserved UUID primary key, snapshot/optional analyst FKs, UTC creation/expiry, request digest, provider and immutable frozen context JSON |
+| `voice_events` | Monotonic ID, session UUID, UTC time, local status and fixed safe explanation |
+
+Both tables reject UPDATE, DELETE and ID replacement. Events intentionally allow
+a UUID without a session row so Stop can tombstone a request before creation.
+The request digest includes SDP for idempotency, but only its digest is retained;
+SDP, audio, provider envelopes and credentials are never saved. Transcript
+captions remain in browser memory only. The safe event log records no questions
+or raw exception messages.
+
+Context creation uses one SQLite transaction to bind the original immutable
+snapshot, its matching analyst/reviewer audit, current saved account row, latest
+30 orders/fills, latest recorded P&L and linked bot outcome. Totals/truncation and
+missing evidence remain explicit. This account-record capture can be later than
+the market cutoff; both times/roles are labeled. Later observations, fills and
+reviews cannot change an existing voice record. No snapshot reaggregation occurs.
+
+Provider waits occur outside transactions. Identical active mock requests reuse
+the same evidence without another provider call. A WebRTC exchange is one-shot;
+an uncertain retry returns conflict rather than recreating a paid connection or
+persisting its SDP answer. Stop wins over an in-flight response. Restart marks
+unfinished local sessions interrupted without reconnecting a provider. Local
+expiry is five minutes; it does not attest remote provider termination.
+
+## Part 4.3 Stage 6A: verification accounting
+
+The additive schema creates immutable `live_verification_runs`,
+`live_verification_requests` and `live_verification_events`, plus a current-state
+view selecting each request's latest event. Runs store UUID, budget, four-call
+nonvoice/one-call voice allowances and a 60-second voice limit. Requests retain
+role/model, conservative input/output bounds, reservation and deadline. Events
+store safe statuses, integer token/cache counters, duration metadata, conservative
+cost basis and server-closure confirmation. UPDATE/DELETE/ID replacement is
+rejected. No prompt, key, image, SDP or provider body is retained here.
+
+`BEGIN IMMEDIATE` serializes admission across roles and run IDs. Every attempted
+HTTP request consumes a durable slot before dispatch. Unknown usage keeps its
+reservation; an uncertain voice lease remains active until server-confirmed
+closure. Restart cannot reset counters. Voice monitor events independently save
+the opaque remote ID and bounded status/usage metadata so startup can attempt
+attach-and-close without creating a replacement session. Recovery requires
+explicit live enablement; normal mock startup cannot open a sideband.

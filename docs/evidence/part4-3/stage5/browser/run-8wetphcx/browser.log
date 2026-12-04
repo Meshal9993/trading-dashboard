@@ -1,0 +1,2 @@
+Chrome debugging target ready after 318 ms.
+PASS Stage 5: default mock requests no microphone; injected WebRTC lifecycle, denial, failure, interruption, expiry, context and unmount cleanup; saved market, orders, fills, P&L and bot rows unchanged. No real audio/provider verification.

@@ -1,0 +1,7 @@
+{
+  "original_bytes": 45643,
+  "final_bytes": 33202,
+  "identical_decompressed_scanlines": true,
+  "scanlines_sha256": "682f17fea0e62c28203781dc552a15f04df3115a3df5a0d081f7abb5d08fe274",
+  "method": "IDAT compression only; no pixel changes"
+}

@@ -1,0 +1,38 @@
+INFO:     Started server process [11686]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:51323 (Press CTRL+C to quit)
+INFO:     127.0.0.1:51331 - "GET /health/smoke-ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51335 - "GET /health/smoke-ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51345 - "GET /paper/accounts/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51348 - "WebSocket /ws/candles?symbol=AAPL&timeframe=1m&sma_short=9&sma_long=21" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51351 - "WebSocket /ws/candles?symbol=AAPL&timeframe=1m&sma_short=2&sma_long=3" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     127.0.0.1:51350 - "GET /history?symbol=AAPL&timeframe=1m&dataset=auto&sma_short=2&sma_long=3 HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     127.0.0.1:51354 - "WebSocket /ws/candles?symbol=AAPL&timeframe=1m&sma_short=3&sma_long=4" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51353 - "GET /history?symbol=AAPL&timeframe=1m&dataset=auto&sma_short=3&sma_long=4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51355 - "POST /backtest/run HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51356 - "POST /backtest/run HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51358 - "POST /paper/accounts/live/orders HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51359 - "POST /test/smoke/price/buy-price HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51361 - "GET /paper/accounts/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51359 - "POST /test/smoke/price/first-close HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51363 - "GET /paper/accounts/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51365 - "GET /paper/accounts/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51367 - "POST /paper/accounts/live/orders HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51359 - "POST /test/smoke/price/sell-price HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51369 - "GET /paper/accounts/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51359 - "POST /test/smoke/price/second-close HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51371 - "GET /paper/accounts/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51373 - "POST /paper/accounts/live/orders HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51359 - "POST /test/smoke/price/exit-price HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51375 - "GET /paper/accounts/live HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [11686]

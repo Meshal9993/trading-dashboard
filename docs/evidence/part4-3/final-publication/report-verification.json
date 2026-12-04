@@ -1,0 +1,56 @@
+{
+  "report": "report.md",
+  "only_approved_report_change": {
+    "before": "It shows the Part 4.3 trading dashboard and AI-assisted features.",
+    "after": "It shows the Part 4.3 dashboard, saved market data, timeframe and SMA controls, feed status, and simulated-account panel."
+  },
+  "report_sha256": "4d5357bbc9e0a44b0545549344d369e82ab2d42580a70c6a873404ef8f861370",
+  "backend_tests": "715 passed in 26.07s",
+  "frontend_tests": "208 passed",
+  "production_build": "PASS",
+  "stage6a_browser_regressions": {
+    "scenarios": 5,
+    "result": "PASS",
+    "source": "../stage6/browser-regressions.json"
+  },
+  "video": {
+    "path": "docs/evidence/part4-3/final-demo.mov",
+    "duration_seconds": 48.66,
+    "full_decode": "PASS",
+    "decoded_frames": 1928,
+    "audio_tracks": 0,
+    "visual_review_seconds": [
+      1,
+      6,
+      11,
+      16,
+      21,
+      26,
+      31,
+      36,
+      41,
+      46,
+      48.4
+    ],
+    "observed": [
+      "saved AAPL candles and volume",
+      "Yahoo source/receipt times and stale/closed feed status",
+      "timeframe switch 1m to 5m",
+      "SMA period controls, insufficient-history state, validation error",
+      "simulated account $1000 cash / zero shares and P&L panel"
+    ],
+    "not_demonstrated": [
+      "AI decision response",
+      "independent reviewer response",
+      "grounded chatbot exchange",
+      "vision analysis",
+      "automated bot execution",
+      "real microphone or spoken output"
+    ]
+  },
+  "live_inference_verified": false,
+  "real_voice_verified": false,
+  "paid_calls_during_final_review": 0,
+  "supporting_report_links_exist_locally": true,
+  "submission_sha_placeholder_preserved": "Pending final commit."
+}

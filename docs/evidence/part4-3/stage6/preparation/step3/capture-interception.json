@@ -1,0 +1,8 @@
+{
+  "snapshot_id": "ds_dac258c1f927a5502afb2d4df3dbdb861acbe9220c998598862ec95ad5ab9447",
+  "captured_at": "2026-12-04T04:03:58.790Z",
+  "png_bytes": 45643,
+  "provider_forwarded": false,
+  "backend_ai_endpoint_called": false,
+  "method": "Actual workstation capture; temporary Vite middleware saves image and refuses AI forwarding"
+}

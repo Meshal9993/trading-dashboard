@@ -1,0 +1,31 @@
+{
+  "verification_servers_stopped": true,
+  "ports_without_listeners": [
+    8766,
+    5177
+  ],
+  "branch": "part4-3",
+  "report_unchanged": true,
+  "branch_heads_unchanged": true,
+  "original_verification_database_retained": "/var/folders/20/7d6ym4q54q907m_10zpjv1zw0000gn/T/ist402-stage6b-1o2qukq8/verification-recovered.sqlite3",
+  "private_backup": "backend/data/stage6b-verification.sqlite3",
+  "backup_git_ignored": true,
+  "backup_permissions": "0600",
+  "backup_integrity": "ok",
+  "database_record_counts": {
+    "raw_observations": 15,
+    "observation_arrivals": 15,
+    "decision_snapshots": 3,
+    "ai_decisions": 1,
+    "ai_vision_analyses": 5,
+    "decision_reviews": 0,
+    "ai_chat_messages": 0,
+    "paper_orders": 1,
+    "paper_fills": 0,
+    "live_verification_requests": 0
+  },
+  "video": "docs/evidence/part4-3/final-demo.mov",
+  "video_duration_seconds": 48.66,
+  "paid_requests_in_verification_ledger": 0,
+  "commit_or_push_performed": false
+}

@@ -1,0 +1,407 @@
+{
+  "account": {
+    "account_id": "5dd3ba73-2c2a-4131-a798-32157b82225d",
+    "cash_micros": 1000000000,
+    "orders": [],
+    "pnl": {
+      "current": {
+        "average_cost_micros": null,
+        "price_micros": null,
+        "price_source": null,
+        "price_time": null,
+        "realized_micros": 0,
+        "total_micros": 0,
+        "unrealized_micros": 0,
+        "valuation_status": "flat"
+      },
+      "history": []
+    },
+    "shares": 0
+  },
+  "account_id": "5dd3ba73-2c2a-4131-a798-32157b82225d",
+  "account_state": {
+    "cash_micros": 1000000000,
+    "cursor": 7,
+    "high_water": 7,
+    "id": "5dd3ba73-2c2a-4131-a798-32157b82225d",
+    "newest_source_ms": 1794343862000,
+    "replay_end": "2026-11-10T20:51:03.511861+00:00",
+    "replay_start": "2026-11-10T18:54:39.996601+00:00",
+    "shares": 0
+  },
+  "arrival_sequence": 7,
+  "as_of": "2026-11-10T20:51:03.511861+00:00",
+  "candle": {
+    "close": 349.44,
+    "high": 349.44,
+    "low": 349.44,
+    "open": 349.44,
+    "timestamp": "2026-11-10T20:49:00Z",
+    "volume": null
+  },
+  "candle_metadata": {
+    "available_minutes": 1,
+    "complete_minutes": 1,
+    "completion_basis": "interval_elapsed_not_immutable",
+    "coverage_status": "full",
+    "expected_minutes": 1,
+    "interval_end": "2026-11-10T20:50:00Z",
+    "is_complete": true,
+    "is_coverage_complete": true,
+    "missing_minutes": 0,
+    "session_close": "2026-11-10T21:00:00Z",
+    "session_date": "2026-11-10",
+    "session_open": "2026-11-10T14:30:00Z",
+    "state": "complete",
+    "timestamp": "2026-11-10T20:49:00Z",
+    "volume_basis": "sum_of_available_minute_volumes",
+    "volume_status": "unknown",
+    "volume_unknown_reasons": [
+      "unobserved_minute_gap"
+    ]
+  },
+  "candles": [
+    {
+      "close": 348.13,
+      "high": 348.13,
+      "low": 348.13,
+      "open": 348.13,
+      "timestamp": "2026-11-10T18:54:00Z",
+      "volume": null
+    },
+    {
+      "close": 348.15,
+      "high": 348.15,
+      "low": 348.15,
+      "open": 348.15,
+      "timestamp": "2026-11-10T18:55:00Z",
+      "volume": 29894
+    },
+    {
+      "close": 348.235,
+      "high": 348.235,
+      "low": 348.235,
+      "open": 348.235,
+      "timestamp": "2026-11-10T19:02:00Z",
+      "volume": null
+    },
+    {
+      "close": 349.44,
+      "high": 349.44,
+      "low": 349.44,
+      "open": 349.44,
+      "timestamp": "2026-11-10T20:49:00Z",
+      "volume": null
+    }
+  ],
+  "created_at": "2026-12-04T04:03:26.045788+00:00",
+  "dataset": "raw",
+  "expires_at": "2026-12-04T04:06:26.045788+00:00",
+  "is_guaranteed_realtime": false,
+  "metadata": [
+    {
+      "available_minutes": 1,
+      "complete_minutes": 1,
+      "completion_basis": "interval_elapsed_not_immutable",
+      "coverage_status": "full",
+      "expected_minutes": 1,
+      "interval_end": "2026-11-10T18:55:00Z",
+      "is_complete": true,
+      "is_coverage_complete": true,
+      "missing_minutes": 0,
+      "session_close": "2026-11-10T21:00:00Z",
+      "session_date": "2026-11-10",
+      "session_open": "2026-11-10T14:30:00Z",
+      "state": "complete",
+      "timestamp": "2026-11-10T18:54:00Z",
+      "volume_basis": "sum_of_available_minute_volumes",
+      "volume_status": "unknown",
+      "volume_unknown_reasons": [
+        "missing_session_baseline"
+      ]
+    },
+    {
+      "available_minutes": 1,
+      "complete_minutes": 1,
+      "completion_basis": "interval_elapsed_not_immutable",
+      "coverage_status": "full",
+      "expected_minutes": 1,
+      "interval_end": "2026-11-10T18:56:00Z",
+      "is_complete": true,
+      "is_coverage_complete": true,
+      "missing_minutes": 0,
+      "session_close": "2026-11-10T21:00:00Z",
+      "session_date": "2026-11-10",
+      "session_open": "2026-11-10T14:30:00Z",
+      "state": "complete",
+      "timestamp": "2026-11-10T18:55:00Z",
+      "volume_basis": "sum_of_available_minute_volumes",
+      "volume_status": "known",
+      "volume_unknown_reasons": []
+    },
+    {
+      "available_minutes": 1,
+      "complete_minutes": 1,
+      "completion_basis": "interval_elapsed_not_immutable",
+      "coverage_status": "full",
+      "expected_minutes": 1,
+      "interval_end": "2026-11-10T19:03:00Z",
+      "is_complete": true,
+      "is_coverage_complete": true,
+      "missing_minutes": 0,
+      "session_close": "2026-11-10T21:00:00Z",
+      "session_date": "2026-11-10",
+      "session_open": "2026-11-10T14:30:00Z",
+      "state": "complete",
+      "timestamp": "2026-11-10T19:02:00Z",
+      "volume_basis": "sum_of_available_minute_volumes",
+      "volume_status": "unknown",
+      "volume_unknown_reasons": [
+        "ambiguous_cumulative_baseline",
+        "ambiguous_same_timestamp_volume",
+        "unobserved_minute_gap"
+      ]
+    },
+    {
+      "available_minutes": 1,
+      "complete_minutes": 1,
+      "completion_basis": "interval_elapsed_not_immutable",
+      "coverage_status": "full",
+      "expected_minutes": 1,
+      "interval_end": "2026-11-10T20:50:00Z",
+      "is_complete": true,
+      "is_coverage_complete": true,
+      "missing_minutes": 0,
+      "session_close": "2026-11-10T21:00:00Z",
+      "session_date": "2026-11-10",
+      "session_open": "2026-11-10T14:30:00Z",
+      "state": "complete",
+      "timestamp": "2026-11-10T20:49:00Z",
+      "volume_basis": "sum_of_available_minute_volumes",
+      "volume_status": "unknown",
+      "volume_unknown_reasons": [
+        "unobserved_minute_gap"
+      ]
+    }
+  ],
+  "mode": "replay",
+  "observations": [
+    {
+      "arrival_correction_evidence": null,
+      "arrival_sequence": 1,
+      "correction_evidence": null,
+      "disposition": "inserted",
+      "first_receipt_time_utc": "2026-11-10T18:54:39.996601+00:00",
+      "observation_id": 1,
+      "payload_json": "{\"change\":-2.5599976,\"change_percent\":-0.72998875,\"day_volume\":\"15751735\",\"exchange\":\"NMS\",\"id\":\"AAPL\",\"last_size\":\"235\",\"market_hours\":1,\"price\":348.13,\"price_hint\":\"2\",\"quote_type\":8,\"time\":\"1794336879000\"}",
+      "receipt_time_utc": "2026-11-10T18:54:39.996601+00:00",
+      "revision": 0,
+      "source": "yahoo_finance_websocket",
+      "source_fields": {
+        "change": -2.5599976,
+        "change_percent": -0.72998875,
+        "day_volume": "15751735",
+        "exchange": "NMS",
+        "id": "AAPL",
+        "last_size": "235",
+        "market_hours": 1,
+        "price": 348.13,
+        "price_hint": "2",
+        "quote_type": 8,
+        "time": "1794336879000"
+      },
+      "source_time_ms": 1794336879000,
+      "source_time_utc": "2026-11-10T18:54:39.000000+00:00",
+      "source_timestamp_units": "milliseconds_since_unix_epoch",
+      "supersedes_id": null,
+      "symbol": "AAPL"
+    },
+    {
+      "arrival_correction_evidence": null,
+      "arrival_sequence": 2,
+      "correction_evidence": null,
+      "disposition": "inserted",
+      "first_receipt_time_utc": "2026-11-10T18:55:24.992964+00:00",
+      "observation_id": 2,
+      "payload_json": "{\"change\":-2.5400085,\"change_percent\":-0.7242888,\"day_volume\":\"15781629\",\"exchange\":\"NMS\",\"id\":\"AAPL\",\"last_size\":\"91\",\"market_hours\":1,\"price\":348.15,\"price_hint\":\"2\",\"quote_type\":8,\"time\":\"1794336923000\"}",
+      "receipt_time_utc": "2026-11-10T18:55:24.992964+00:00",
+      "revision": 0,
+      "source": "yahoo_finance_websocket",
+      "source_fields": {
+        "change": -2.5400085,
+        "change_percent": -0.7242888,
+        "day_volume": "15781629",
+        "exchange": "NMS",
+        "id": "AAPL",
+        "last_size": "91",
+        "market_hours": 1,
+        "price": 348.15,
+        "price_hint": "2",
+        "quote_type": 8,
+        "time": "1794336923000"
+      },
+      "source_time_ms": 1794336923000,
+      "source_time_utc": "2026-11-10T18:55:23.000000+00:00",
+      "source_timestamp_units": "milliseconds_since_unix_epoch",
+      "supersedes_id": null,
+      "symbol": "AAPL"
+    },
+    {
+      "arrival_correction_evidence": null,
+      "arrival_sequence": 3,
+      "correction_evidence": null,
+      "disposition": "inserted",
+      "first_receipt_time_utc": "2026-11-10T19:02:28.228322+00:00",
+      "observation_id": 3,
+      "payload_json": "{\"change\":-2.455017,\"change_percent\":-0.70005333,\"day_volume\":\"15947999\",\"exchange\":\"NMS\",\"id\":\"AAPL\",\"market_hours\":1,\"price\":348.235,\"price_hint\":\"2\",\"quote_type\":8,\"time\":\"1794337346000\"}",
+      "receipt_time_utc": "2026-11-10T19:02:28.228322+00:00",
+      "revision": 0,
+      "source": "yahoo_finance_websocket",
+      "source_fields": {
+        "change": -2.455017,
+        "change_percent": -0.70005333,
+        "day_volume": "15947999",
+        "exchange": "NMS",
+        "id": "AAPL",
+        "market_hours": 1,
+        "price": 348.235,
+        "price_hint": "2",
+        "quote_type": 8,
+        "time": "1794337346000"
+      },
+      "source_time_ms": 1794337346000,
+      "source_time_utc": "2026-11-10T19:02:26.000000+00:00",
+      "source_timestamp_units": "milliseconds_since_unix_epoch",
+      "supersedes_id": null,
+      "symbol": "AAPL"
+    },
+    {
+      "arrival_correction_evidence": null,
+      "arrival_sequence": 4,
+      "correction_evidence": null,
+      "disposition": "inserted",
+      "first_receipt_time_utc": "2026-11-10T19:02:29.250476+00:00",
+      "observation_id": 4,
+      "payload_json": "{\"change\":-2.455017,\"change_percent\":-0.70005333,\"day_volume\":\"15948008\",\"exchange\":\"NMS\",\"id\":\"AAPL\",\"market_hours\":1,\"price\":348.235,\"price_hint\":\"2\",\"quote_type\":8,\"time\":\"1794337346000\"}",
+      "receipt_time_utc": "2026-11-10T19:02:29.250476+00:00",
+      "revision": 0,
+      "source": "yahoo_finance_websocket",
+      "source_fields": {
+        "change": -2.455017,
+        "change_percent": -0.70005333,
+        "day_volume": "15948008",
+        "exchange": "NMS",
+        "id": "AAPL",
+        "market_hours": 1,
+        "price": 348.235,
+        "price_hint": "2",
+        "quote_type": 8,
+        "time": "1794337346000"
+      },
+      "source_time_ms": 1794337346000,
+      "source_time_utc": "2026-11-10T19:02:26.000000+00:00",
+      "source_timestamp_units": "milliseconds_since_unix_epoch",
+      "supersedes_id": null,
+      "symbol": "AAPL"
+    },
+    {
+      "arrival_correction_evidence": null,
+      "arrival_sequence": 5,
+      "correction_evidence": null,
+      "disposition": "inserted",
+      "first_receipt_time_utc": "2026-11-10T19:02:30.275567+00:00",
+      "observation_id": 5,
+      "payload_json": "{\"change\":-2.455017,\"change_percent\":-0.70005333,\"day_volume\":\"15948151\",\"exchange\":\"NMS\",\"id\":\"AAPL\",\"market_hours\":1,\"price\":348.235,\"price_hint\":\"2\",\"quote_type\":8,\"time\":\"1794337349000\"}",
+      "receipt_time_utc": "2026-11-10T19:02:30.275567+00:00",
+      "revision": 0,
+      "source": "yahoo_finance_websocket",
+      "source_fields": {
+        "change": -2.455017,
+        "change_percent": -0.70005333,
+        "day_volume": "15948151",
+        "exchange": "NMS",
+        "id": "AAPL",
+        "market_hours": 1,
+        "price": 348.235,
+        "price_hint": "2",
+        "quote_type": 8,
+        "time": "1794337349000"
+      },
+      "source_time_ms": 1794337349000,
+      "source_time_utc": "2026-11-10T19:02:29.000000+00:00",
+      "source_timestamp_units": "milliseconds_since_unix_epoch",
+      "supersedes_id": null,
+      "symbol": "AAPL"
+    },
+    {
+      "arrival_correction_evidence": null,
+      "arrival_sequence": 6,
+      "correction_evidence": null,
+      "disposition": "inserted",
+      "first_receipt_time_utc": "2026-11-10T20:49:03.435929+00:00",
+      "observation_id": 6,
+      "payload_json": "{\"change\":-1.25,\"change_percent\":-0.35644016,\"day_volume\":\"19788983\",\"exchange\":\"NMS\",\"id\":\"AAPL\",\"last_size\":\"200\",\"market_hours\":1,\"price\":349.44,\"price_hint\":\"2\",\"quote_type\":8,\"time\":\"1794343742000\"}",
+      "receipt_time_utc": "2026-11-10T20:49:03.435929+00:00",
+      "revision": 0,
+      "source": "yahoo_finance_websocket",
+      "source_fields": {
+        "change": -1.25,
+        "change_percent": -0.35644016,
+        "day_volume": "19788983",
+        "exchange": "NMS",
+        "id": "AAPL",
+        "last_size": "200",
+        "market_hours": 1,
+        "price": 349.44,
+        "price_hint": "2",
+        "quote_type": 8,
+        "time": "1794343742000"
+      },
+      "source_time_ms": 1794343742000,
+      "source_time_utc": "2026-11-10T20:49:02.000000+00:00",
+      "source_timestamp_units": "milliseconds_since_unix_epoch",
+      "supersedes_id": null,
+      "symbol": "AAPL"
+    }
+  ],
+  "order_quantity": 1,
+  "read_only": true,
+  "schema_version": 1,
+  "sma": {
+    "crossover": null,
+    "long": 348.60833333333335,
+    "long_period": 3,
+    "short": 348.8375,
+    "short_period": 2
+  },
+  "sma_points": [
+    {
+      "crossover": null,
+      "long": null,
+      "short": null,
+      "timestamp": "2026-11-10T18:54:00Z"
+    },
+    {
+      "crossover": null,
+      "long": null,
+      "short": 348.14,
+      "timestamp": "2026-11-10T18:55:00Z"
+    },
+    {
+      "crossover": null,
+      "long": 348.1716666666667,
+      "short": 348.1925,
+      "timestamp": "2026-11-10T19:02:00Z"
+    },
+    {
+      "crossover": null,
+      "long": 348.60833333333335,
+      "short": 348.8375,
+      "timestamp": "2026-11-10T20:49:00Z"
+    }
+  ],
+  "snapshot_id": "ds_dac258c1f927a5502afb2d4df3dbdb861acbe9220c998598862ec95ad5ab9447",
+  "source": "yahoo_finance_websocket",
+  "symbol": "AAPL",
+  "timeframe": "1m"
+}

@@ -1,0 +1,54 @@
+............................................F........................... [ 10%]
+........................................................................ [ 20%]
+........................................................................ [ 30%]
+........................................................................ [ 40%]
+........................................................................ [ 50%]
+........................................................................ [ 60%]
+........................................................................ [ 70%]
+........................................................................ [ 80%]
+........................................................................ [ 90%]
+.................................................................        [100%]
+=================================== FAILURES ===================================
+___ test_configured_real_text_and_vision_providers_are_separate_and_disabled ___
+
+tmp_path = PosixPath('/private/var/folders/20/7d6ym4q54q907m_10zpjv1zw0000gn/T/pytest-of-alqufaidi/pytest-52/test_configured_real_text_and_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x110af3ca0>
+
+    def test_configured_real_text_and_vision_providers_are_separate_and_disabled(tmp_path, monkeypatch):
+        monkeypatch.setenv("AI_TEXT_PROVIDER", "openai")
+        monkeypatch.setenv("AI_VISION_PROVIDER", "openai")
+        monkeypatch.setenv("AI_TEXT_MODEL", "configured-text")
+        monkeypatch.setenv("AI_VISION_MODEL", "configured-vision")
+        monkeypatch.setenv("AI_TEXT_API_KEY", "placeholder-text-key")
+        monkeypatch.setenv("AI_VISION_API_KEY", "placeholder-vision-key")
+        requests = []
+        async def forbidden(*args, **kwargs):
+            requests.append(True)
+            raise AssertionError("No model network requests allowed")
+        monkeypatch.setattr(httpx.AsyncClient, "send", forbidden)
+>       setup = setup_app(tmp_path)
+
+backend/tests/test_ai_interactions.py:385: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/tests/test_ai_interactions.py:77: in setup_app
+    setup = Session(tmp_path / "stage2.sqlite3")
+backend/tests/test_decisions.py:55: in __init__
+    self.app = create_app(path, feed_enabled=False, stream_enabled=False,
+backend/app/main.py:78: in create_app
+    text_provider=text_provider if text_provider is not None else interaction_provider("text", guard=verification, client=provider_client),
+backend/app/services/interaction_providers.py:108: in interaction_provider
+    return adapter(config, guard=guard, client=client)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <backend.app.services.openai_decisions.OpenAITextProvider object at 0x110994a30>
+config = InteractionProviderConfig(kind='text', model='configured-text', timeout_seconds=5.0, endpoint='https://api.openai.com/v1/decisions')
+
+    def __init__(self, config, *, guard=None, client=None):
+        if config.model != MODEL or config.endpoint != ENDPOINT:
+>           raise ValueError("Live Decisions supports only gpt-6-luna at the official Decisions endpoint")
+E           ValueError: Live Decisions supports only gpt-6-luna at the official Decisions endpoint
+
+backend/app/services/openai_decisions.py:164: ValueError
+=========================== short test summary info ============================
+FAILED backend/tests/test_ai_interactions.py::test_configured_real_text_and_vision_providers_are_separate_and_disabled
+1 failed, 712 passed in 25.51s

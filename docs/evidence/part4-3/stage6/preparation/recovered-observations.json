@@ -1,0 +1,316 @@
+{
+  "kind": "Genuine Yahoo decoded quote evidence; sparse restored subset plus new overnight capture, not a complete tape",
+  "records": [
+    {
+      "evidence": "docs/evidence/part4-1/prompt05/initial-attempt.log",
+      "evidence_sha256": "6bfe54e9fdb33345ba67c28f1d1588df1def0f9d55f5e9b8449b82f34a99cd7a",
+      "location": "quote.raw_message",
+      "original_arrival_sequence": null,
+      "receipt_time_utc": "2026-11-10T18:54:39.996601+00:00",
+      "source_fields": {
+        "id": "AAPL",
+        "price": 348.13,
+        "time": "1794336879000",
+        "exchange": "NMS",
+        "quote_type": 8,
+        "market_hours": 1,
+        "change_percent": -0.72998875,
+        "day_volume": "15751735",
+        "change": -2.5599976,
+        "last_size": "235",
+        "price_hint": "2"
+      },
+      "isolated_arrival_sequence": 1,
+      "source_timestamp_utc": "2026-11-10T18:54:39.000000+00:00"
+    },
+    {
+      "evidence": "docs/evidence/part4-1/prompt05/aapl-subscription.json",
+      "evidence_sha256": "16d1d5eb3b1c116ad3a6ea1cd5ab99ab76378a07a34a55ba73a5e35d243e5707",
+      "location": "quote.raw_message",
+      "original_arrival_sequence": null,
+      "receipt_time_utc": "2026-11-10T18:55:24.992964+00:00",
+      "source_fields": {
+        "id": "AAPL",
+        "price": 348.15,
+        "time": "1794336923000",
+        "exchange": "NMS",
+        "quote_type": 8,
+        "market_hours": 1,
+        "change_percent": -0.7242888,
+        "day_volume": "15781629",
+        "change": -2.5400085,
+        "last_size": "91",
+        "price_hint": "2"
+      },
+      "isolated_arrival_sequence": 2,
+      "source_timestamp_utc": "2026-11-10T18:55:23.000000+00:00"
+    },
+    {
+      "evidence": "docs/evidence/part4-1/prompt06/live-database-check.json",
+      "evidence_sha256": "d8900a9ee801da53619f914bab5cae73f69b73982484e930387b5d997ebd4823",
+      "location": "rows[0]",
+      "original_arrival_sequence": 1,
+      "receipt_time_utc": "2026-11-10T19:02:28.228322+00:00",
+      "source_fields": {
+        "change": -2.455017,
+        "change_percent": -0.70005333,
+        "day_volume": "15947999",
+        "exchange": "NMS",
+        "id": "AAPL",
+        "market_hours": 1,
+        "price": 348.235,
+        "price_hint": "2",
+        "quote_type": 8,
+        "time": "1794337346000"
+      },
+      "isolated_arrival_sequence": 3,
+      "source_timestamp_utc": "2026-11-10T19:02:26.000000+00:00"
+    },
+    {
+      "evidence": "docs/evidence/part4-1/prompt06/live-database-check.json",
+      "evidence_sha256": "d8900a9ee801da53619f914bab5cae73f69b73982484e930387b5d997ebd4823",
+      "location": "rows[1]",
+      "original_arrival_sequence": 2,
+      "receipt_time_utc": "2026-11-10T19:02:29.250476+00:00",
+      "source_fields": {
+        "change": -2.455017,
+        "change_percent": -0.70005333,
+        "day_volume": "15948008",
+        "exchange": "NMS",
+        "id": "AAPL",
+        "market_hours": 1,
+        "price": 348.235,
+        "price_hint": "2",
+        "quote_type": 8,
+        "time": "1794337346000"
+      },
+      "isolated_arrival_sequence": 4,
+      "source_timestamp_utc": "2026-11-10T19:02:26.000000+00:00"
+    },
+    {
+      "evidence": "docs/evidence/part4-1/prompt06/live-database-check.json",
+      "evidence_sha256": "d8900a9ee801da53619f914bab5cae73f69b73982484e930387b5d997ebd4823",
+      "location": "rows[2]",
+      "original_arrival_sequence": 3,
+      "receipt_time_utc": "2026-11-10T19:02:30.275567+00:00",
+      "source_fields": {
+        "change": -2.455017,
+        "change_percent": -0.70005333,
+        "day_volume": "15948151",
+        "exchange": "NMS",
+        "id": "AAPL",
+        "market_hours": 1,
+        "price": 348.235,
+        "price_hint": "2",
+        "quote_type": 8,
+        "time": "1794337349000"
+      },
+      "isolated_arrival_sequence": 5,
+      "source_timestamp_utc": "2026-11-10T19:02:29.000000+00:00"
+    },
+    {
+      "evidence": "docs/evidence/part4-1/prompt08/live-wire-trace.json",
+      "evidence_sha256": "4ba05f8aefd53d3faf0524083125e8b9bd1b6edce3fd1e2ff7b54c1b6d672245",
+      "location": "stored_row",
+      "original_arrival_sequence": 96,
+      "receipt_time_utc": "2026-11-10T20:49:03.435929+00:00",
+      "source_fields": {
+        "change": -1.25,
+        "change_percent": -0.35644016,
+        "day_volume": "19788983",
+        "exchange": "NMS",
+        "id": "AAPL",
+        "last_size": "200",
+        "market_hours": 1,
+        "price": 349.44,
+        "price_hint": "2",
+        "quote_type": 8,
+        "time": "1794343742000"
+      },
+      "isolated_arrival_sequence": 6,
+      "source_timestamp_utc": "2026-11-10T20:49:02.000000+00:00"
+    },
+    {
+      "evidence": "docs/evidence/part4-1/prompt08/visible-sqlite-comparison.json",
+      "evidence_sha256": "b0d3e72fec46cd0e564f23fba4084c3e6a1c253fbfaf9e6d6a11797fc71e9c37",
+      "location": "raw_payload",
+      "original_arrival_sequence": 229,
+      "receipt_time_utc": "2026-11-10T20:51:03.511861+00:00",
+      "source_fields": {
+        "change": -0.88500977,
+        "change_percent": -0.25236243,
+        "day_volume": "19992831",
+        "exchange": "NMS",
+        "id": "AAPL",
+        "last_size": "96",
+        "market_hours": 1,
+        "price": 349.805,
+        "price_hint": "2",
+        "quote_type": 8,
+        "time": "1794343862000"
+      },
+      "isolated_arrival_sequence": 7,
+      "source_timestamp_utc": "2026-11-10T20:51:02.000000+00:00"
+    },
+    {
+      "evidence": "docs/evidence/part4-3/stage6/preparation/yahoo-capture.json",
+      "evidence_sha256": "5ee133b250519c72790e5574802c8e946049d8e1e676383f70a316bd4d9502e6",
+      "location": "SQLite recording from bounded capture; original database retained",
+      "original_arrival_sequence": 5,
+      "receipt_time_utc": "2026-12-04T03:41:43.540552+00:00",
+      "source_fields": {
+        "change": -2.9200134,
+        "change_percent": -0.8418663,
+        "exchange": "NMS",
+        "id": "AAPL",
+        "market_hours": 4,
+        "price": 343.93,
+        "price_hint": "2",
+        "quote_type": 8,
+        "time": "1796355701000"
+      },
+      "isolated_arrival_sequence": 8,
+      "source_timestamp_utc": "2026-12-04T03:41:41.000000+00:00"
+    },
+    {
+      "evidence": "docs/evidence/part4-3/stage6/preparation/yahoo-capture.json",
+      "evidence_sha256": "5ee133b250519c72790e5574802c8e946049d8e1e676383f70a316bd4d9502e6",
+      "location": "SQLite recording from bounded capture; original database retained",
+      "original_arrival_sequence": 6,
+      "receipt_time_utc": "2026-12-04T03:41:59.442306+00:00",
+      "source_fields": {
+        "change": -2.9200134,
+        "change_percent": -0.8418663,
+        "exchange": "NMS",
+        "id": "AAPL",
+        "market_hours": 4,
+        "price": 343.93,
+        "price_hint": "2",
+        "quote_type": 8,
+        "time": "1796355717000"
+      },
+      "isolated_arrival_sequence": 9,
+      "source_timestamp_utc": "2026-12-04T03:41:57.000000+00:00"
+    },
+    {
+      "evidence": "docs/evidence/part4-3/stage6/preparation/yahoo-capture.json",
+      "evidence_sha256": "5ee133b250519c72790e5574802c8e946049d8e1e676383f70a316bd4d9502e6",
+      "location": "SQLite recording from bounded capture; original database retained",
+      "original_arrival_sequence": 7,
+      "receipt_time_utc": "2026-12-04T03:42:06.451946+00:00",
+      "source_fields": {
+        "change": -2.9200134,
+        "change_percent": -0.8418663,
+        "exchange": "NMS",
+        "id": "AAPL",
+        "market_hours": 4,
+        "price": 343.93,
+        "price_hint": "2",
+        "quote_type": 8,
+        "time": "1796355724000"
+      },
+      "isolated_arrival_sequence": 10,
+      "source_timestamp_utc": "2026-12-04T03:42:04.000000+00:00"
+    },
+    {
+      "evidence": "docs/evidence/part4-3/stage6/preparation/yahoo-capture.json",
+      "evidence_sha256": "5ee133b250519c72790e5574802c8e946049d8e1e676383f70a316bd4d9502e6",
+      "location": "SQLite recording from bounded capture; original database retained",
+      "original_arrival_sequence": 8,
+      "receipt_time_utc": "2026-12-04T03:42:13.441949+00:00",
+      "source_fields": {
+        "change": -2.9299927,
+        "change_percent": -0.84474343,
+        "exchange": "NMS",
+        "id": "AAPL",
+        "market_hours": 4,
+        "price": 343.92,
+        "price_hint": "2",
+        "quote_type": 8,
+        "time": "1796355731000"
+      },
+      "isolated_arrival_sequence": 11,
+      "source_timestamp_utc": "2026-12-04T03:42:11.000000+00:00"
+    },
+    {
+      "evidence": "docs/evidence/part4-3/stage6/preparation/yahoo-capture.json",
+      "evidence_sha256": "5ee133b250519c72790e5574802c8e946049d8e1e676383f70a316bd4d9502e6",
+      "location": "SQLite recording from bounded capture; original database retained",
+      "original_arrival_sequence": 9,
+      "receipt_time_utc": "2026-12-04T03:42:17.427069+00:00",
+      "source_fields": {
+        "change": -2.850006,
+        "change_percent": -0.8216826,
+        "exchange": "NMS",
+        "id": "AAPL",
+        "market_hours": 4,
+        "price": 344.0,
+        "price_hint": "2",
+        "quote_type": 8,
+        "time": "1796355736000"
+      },
+      "isolated_arrival_sequence": 12,
+      "source_timestamp_utc": "2026-12-04T03:42:16.000000+00:00"
+    },
+    {
+      "evidence": "docs/evidence/part4-3/stage6/preparation/yahoo-capture.json",
+      "evidence_sha256": "5ee133b250519c72790e5574802c8e946049d8e1e676383f70a316bd4d9502e6",
+      "location": "SQLite recording from bounded capture; original database retained",
+      "original_arrival_sequence": 10,
+      "receipt_time_utc": "2026-12-04T03:42:18.456105+00:00",
+      "source_fields": {
+        "change": -2.8399963,
+        "change_percent": -0.8187967,
+        "exchange": "NMS",
+        "id": "AAPL",
+        "market_hours": 4,
+        "price": 344.01,
+        "price_hint": "2",
+        "quote_type": 8,
+        "time": "1796355736000"
+      },
+      "isolated_arrival_sequence": 13,
+      "source_timestamp_utc": "2026-12-04T03:42:16.000000+00:00"
+    },
+    {
+      "evidence": "docs/evidence/part4-3/stage6/preparation/yahoo-capture.json",
+      "evidence_sha256": "5ee133b250519c72790e5574802c8e946049d8e1e676383f70a316bd4d9502e6",
+      "location": "SQLite recording from bounded capture; original database retained",
+      "original_arrival_sequence": 11,
+      "receipt_time_utc": "2026-12-04T03:42:22.687077+00:00",
+      "source_fields": {
+        "change": -2.880005,
+        "change_percent": -0.8303315,
+        "exchange": "NMS",
+        "id": "AAPL",
+        "market_hours": 4,
+        "price": 343.97,
+        "price_hint": "2",
+        "quote_type": 8,
+        "time": "1796355740000"
+      },
+      "isolated_arrival_sequence": 14,
+      "source_timestamp_utc": "2026-12-04T03:42:20.000000+00:00"
+    },
+    {
+      "evidence": "docs/evidence/part4-3/stage6/preparation/yahoo-capture.json",
+      "evidence_sha256": "5ee133b250519c72790e5574802c8e946049d8e1e676383f70a316bd4d9502e6",
+      "location": "SQLite recording from bounded capture; original database retained",
+      "original_arrival_sequence": 12,
+      "receipt_time_utc": "2026-12-04T03:42:28.493825+00:00",
+      "source_fields": {
+        "change": -2.7799988,
+        "change_percent": -0.80149883,
+        "exchange": "NMS",
+        "id": "AAPL",
+        "market_hours": 4,
+        "price": 344.07,
+        "price_hint": "2",
+        "quote_type": 8,
+        "time": "1796355747000"
+      },
+      "isolated_arrival_sequence": 15,
+      "source_timestamp_utc": "2026-12-04T03:42:27.000000+00:00"
+    }
+  ]
+}

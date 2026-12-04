@@ -1,0 +1,43 @@
+{
+  "kind": "OFFLINE request serialization only; no model output, no HTTP, no quota reservation",
+  "result": "PASS",
+  "requests": [
+    {
+      "role": "analyst",
+      "serialized_bytes": 11364,
+      "decoded_image_bytes": 0,
+      "input_reservation_bound": 15460,
+      "maximum": 131072,
+      "fits": true,
+      "provider_calls": 0
+    },
+    {
+      "role": "vision",
+      "serialized_bytes": 57179,
+      "decoded_image_bytes": 33202,
+      "input_reservation_bound": 94477,
+      "maximum": 131072,
+      "fits": true,
+      "provider_calls": 0
+    },
+    {
+      "role": "reviewer",
+      "serialized_bytes": 69851,
+      "decoded_image_bytes": 33202,
+      "input_reservation_bound": 107149,
+      "maximum": 131072,
+      "fits": true,
+      "provider_calls": 0
+    },
+    {
+      "role": "text",
+      "serialized_bytes": 20706,
+      "decoded_image_bytes": 0,
+      "input_reservation_bound": 24802,
+      "maximum": 131072,
+      "fits": true,
+      "provider_calls": 0
+    }
+  ],
+  "reviewer_analyst_placeholder_policy": "Conservative 6000+ character explanation placeholders for local sizing; not actual provider results."
+}

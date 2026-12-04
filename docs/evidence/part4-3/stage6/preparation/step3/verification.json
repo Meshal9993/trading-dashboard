@@ -1,0 +1,46 @@
+{
+  "result": "PASS",
+  "snapshot_id": "ds_dac258c1f927a5502afb2d4df3dbdb861acbe9220c998598862ec95ad5ab9447",
+  "created_at": "2026-12-04T04:03:26.045788+00:00",
+  "expires_at": "2026-12-04T04:06:26.045788+00:00",
+  "seconds_remaining_at_check": 48.917459,
+  "cutoff": "2026-11-10T20:51:03.511861+00:00",
+  "sma": {
+    "crossover": null,
+    "long": 348.60833333333335,
+    "long_period": 3,
+    "short": 348.8375,
+    "short_period": 2
+  },
+  "png_metadata_matches_snapshot": true,
+  "png_bytes": 33202,
+  "png_dimensions": {
+    "width": 512,
+    "height": 725
+  },
+  "png_sha256": "5303cfeff82521aa8d76163fafaa51e5c26a619d226019a5a9058f814167fe23",
+  "lossless_compression": {
+    "original_bytes": 45643,
+    "final_bytes": 33202,
+    "identical_decompressed_scanlines": true,
+    "scanlines_sha256": "682f17fea0e62c28203781dc552a15f04df3115a3df5a0d081f7abb5d08fe274",
+    "method": "IDAT compression only; no pixel changes"
+  },
+  "raw_journal_unchanged": true,
+  "additional_local_vision_rejections": 2,
+  "additional_rejection_status": "provider_unavailable before quota admission; no paid provider requests",
+  "provider_forwarded": false,
+  "quota": {
+    "enabled": true,
+    "run_id": "ba987186-585e-4058-9a50-026dcc1d0b1c",
+    "budget_usd": "1",
+    "accounted_usd": "0",
+    "remaining_usd": "1",
+    "nonvoice_attempts": 0,
+    "voice_attempts": 0,
+    "active": false,
+    "requests": []
+  },
+  "voice_enabled": false,
+  "bot_stopped": true
+}

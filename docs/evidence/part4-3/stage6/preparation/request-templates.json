@@ -1,0 +1,68 @@
+{
+  "state": "Prepared historical snapshot and matching actual chart exist. Refresh snapshot and recapture matching PNG immediately before approved live decision/review; never reuse an expired ID.",
+  "analyst": {
+    "endpoint": "POST /api/decisions",
+    "body": {
+      "snapshot_id": "<fresh-eligible-snapshot-id>"
+    }
+  },
+  "vision": {
+    "endpoint": "POST /api/vision",
+    "body": {
+      "snapshot_id": "<same-snapshot-id>",
+      "image_data_url": "<actual-frozen-chart-PNG-data-URL>"
+    }
+  },
+  "reviewer": {
+    "endpoint": "POST /api/reviews",
+    "body": {
+      "decision_id": "<analyst-returned-id>",
+      "vision_id": "<vision-returned-id>"
+    }
+  },
+  "chat": {
+    "endpoint": "POST /api/chat",
+    "body": {
+      "snapshot_id": "<same-snapshot-id>",
+      "decision_id": "<analyst-returned-id>",
+      "vision_id": "<vision-returned-id>",
+      "question": "Explain the saved SMA signal and what the analyst and reviewer concluded."
+    }
+  },
+  "voice": {
+    "endpoint": "POST /api/voice/sessions",
+    "body": {
+      "request_id": "<fresh-voice-UUID>",
+      "snapshot_id": "<same-saved-snapshot-id>",
+      "decision_id": "<analyst-returned-id>",
+      "sdp": "<browser-offer-after-approved-Start-and-microphone-permission>"
+    },
+    "target_seconds": 45,
+    "server_maximum_seconds": 60,
+    "questions": [
+      "What did the agents decide for this symbol?",
+      "What happened to the paper account?"
+    ]
+  },
+  "prepare_snapshot": {
+    "endpoint": "POST /api/decision-snapshots",
+    "body": {
+      "symbol": "AAPL",
+      "account_id": "5dd3ba73-2c2a-4131-a798-32157b82225d",
+      "timeframe": "1m",
+      "short_period": 2,
+      "long_period": 3,
+      "order_quantity": 1
+    },
+    "fixed_replay_cursor": 7,
+    "expected_crossover": null
+  },
+  "prepared_example": {
+    "snapshot_id": "ds_88903a4a2c08e7d33a30a7cc2d47e3697b2a97a0748dd6a72f1db04e5f1ff01d",
+    "snapshot_file": "snapshot.json",
+    "image_file": "frozen-chart.png",
+    "cutoff": "2026-11-10T20:51:03.511861+00:00",
+    "expires_at": "2026-12-04T03:47:05.095521+00:00",
+    "use": "saved preparation evidence; not authorization or a permanently fresh snapshot"
+  }
+}

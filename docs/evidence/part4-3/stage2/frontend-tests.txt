@@ -1,0 +1,20 @@
+
+ RUN  v3.2.7 /Users/alqufaidi/Desktop/trading-dashboard/frontend
+
+ ✓ tests/chartCapture.test.js (15 tests) 6ms
+ ✓ tests/marketClient.test.js (11 tests) 25ms
+ ✓ tests/PaperPerformance.test.js (2 tests) 36ms
+ ✓ tests/MarketChart.test.js (8 tests) 40ms
+ ✓ tests/PaperAccount.test.js (4 tests) 74ms
+ ✓ tests/ReplayControls.test.js (8 tests) 96ms
+ ✓ tests/BacktestView.test.js (7 tests) 128ms
+ ✓ tests/DecisionWorkspace.test.js (10 tests) 136ms
+ ✓ tests/App.test.js (13 tests) 236ms
+ ✓ tests/observations.test.js (11 tests) 2ms
+ ✓ tests/aiClient.test.js (13 tests) 4ms
+
+ Test Files  11 passed (11)
+      Tests  102 passed (102)
+   Start at  17:51:29
+   Duration  829ms (transform 413ms, setup 0ms, collect 1.30s, tests 782ms, environment 2.50s, prepare 457ms)
+

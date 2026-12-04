@@ -1,0 +1,22 @@
+{
+  "branch": "part4-3",
+  "main_unchanged": true,
+  "part4_2_unchanged": true,
+  "report_unchanged": true,
+  "saved_database_and_sidecars_unchanged": true,
+  "backend_tests": "437 passed in 11.08s",
+  "frontend_tests": "134 passed in 1.38s",
+  "production_build": "PASS in 1.45s",
+  "stage3_browser": "PASS",
+  "stage2_regression_browser": "PASS",
+  "live_provider_calls": "not performed; hard-disabled",
+  "dependencies_installed": false,
+  "committed_or_pushed": false,
+  "test_servers_stopped": true,
+  "test_port_probes": {
+    "51541": "connection_refused",
+    "51542": "connection_refused",
+    "51634": "connection_refused",
+    "51635": "connection_refused"
+  }
+}

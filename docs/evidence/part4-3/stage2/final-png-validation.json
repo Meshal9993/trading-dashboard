@@ -1,0 +1,9 @@
+{
+  "result": "PASS",
+  "actual_browser_png_accepted_by_final_validator": true,
+  "image_dimensions": {
+    "width": 1296,
+    "height": 556
+  },
+  "snapshot_id": "ds_29acbf91d9eec1554c94dfaf7c1d1a2c309722656cded6335ea0094c4a1dc2ed"
+}

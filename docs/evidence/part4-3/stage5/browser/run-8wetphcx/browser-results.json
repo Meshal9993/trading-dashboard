@@ -1,0 +1,119 @@
+{
+  "result": "PASS",
+  "snapshot_id": "ds_39f290aaea93c11a23acd446bac6f58a408dbefdb7e84ed837292527592d1d1d",
+  "decision_id": "90e840f3-46a8-437a-a30d-210e427a2cf4",
+  "second_snapshot_id": "ds_b8e3f75854e42ee5468ceb097376879f29467fbe57c292c06076e1810873ca30",
+  "verification_kind": "Real headless Chrome UI with injected microphone, WebRTC and transcript doubles; offline deterministic providers",
+  "real_microphone_or_provider_used": false,
+  "actual_model_audio_verified": false,
+  "default_mock_no_audio": true,
+  "default_mock_microphone_requests": 0,
+  "grounded_mock_answer": true,
+  "saved_market_analyst_reviewer_account_context": true,
+  "prior_session_context_immutable": true,
+  "execution_question_refused": true,
+  "simulated_webrtc_start_stop": true,
+  "simulated_transcripts_visible": true,
+  "microphone_denial": true,
+  "connection_failure": true,
+  "network_interruption": true,
+  "expiry_with_controlled_clock": true,
+  "context_change_cleanup": true,
+  "workspace_unmount_cleanup": true,
+  "protected_sql_rows_unchanged": true,
+  "protected_tables": {
+    "market_observations": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "raw_observations": {
+      "rows": 10,
+      "sha256": "ce3747367db29a12ac3fbd9097bdf2e277dec1e4349faebf864e982fd73a299c"
+    },
+    "observation_arrivals": {
+      "rows": 10,
+      "sha256": "d4324f0951478cefe8f40e9b5b94411dc65681ccd7bc1a3e4877ef3be4a48ede"
+    },
+    "paper_accounts": {
+      "rows": 1,
+      "sha256": "51402641552dc79469a9d746a619e2e69386ab2409a16b4a3b40aa59f5e8b84f"
+    },
+    "paper_orders": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "paper_fills": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "paper_pnl_history": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "decision_snapshots": {
+      "rows": 2,
+      "sha256": "e74475c8821cdd1e230681953832f48b1267ba187ce57d25d03737625b8c76d3"
+    },
+    "ai_decisions": {
+      "rows": 1,
+      "sha256": "a3257be8e909bd5c5a5bae8672f79ea06dd089a1f3cf332c0ce79d446f8c15e3"
+    },
+    "decision_review_claims": {
+      "rows": 1,
+      "sha256": "ca2dc59966d651c368c099dd1ac0f4b8b6c3f7d508e4bf4f7ef15bc37e27a9c2"
+    },
+    "decision_reviews": {
+      "rows": 1,
+      "sha256": "3d204b38167525914408760b9e4287b605e7c636f3444cf591185236346919d6"
+    },
+    "bot_runs": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "bot_start_requests": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "bot_steps": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "bot_order_links": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "bot_events": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  },
+  "injected_provider_calls": 7,
+  "browser_double_resources": {
+    "micRequests": 7,
+    "tracks": 6,
+    "stoppedTracks": 6,
+    "peers": 6,
+    "closedPeers": 6,
+    "channels": 6,
+    "closedChannels": 6,
+    "sent": [
+      {
+        "type": "session.close"
+      },
+      {
+        "type": "session.close"
+      },
+      {
+        "type": "session.close"
+      },
+      {
+        "type": "session.close"
+      },
+      {
+        "type": "session.close"
+      }
+    ]
+  },
+  "mobile_no_overflow": true,
+  "uncaught_browser_errors": []
+}

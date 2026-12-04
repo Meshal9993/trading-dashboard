@@ -1,0 +1,11 @@
+Chrome debugging target ready after 373 ms.
+[]
+file:///Users/alqufaidi/Desktop/trading-dashboard/backend/tests/evidence/stage3_browser.mjs:30
+  throw new Error(`Timed out waiting for ${label}${lastError ? `: ${lastError.message}` : ''}`)
+        ^
+
+Error: Timed out waiting for enabled Load decision button
+    at waitFor (file:///Users/alqufaidi/Desktop/trading-dashboard/backend/tests/evidence/stage3_browser.mjs:30:9)
+    at async file:///Users/alqufaidi/Desktop/trading-dashboard/backend/tests/evidence/stage3_browser.mjs:293:3
+
+Node.js v24.22.3

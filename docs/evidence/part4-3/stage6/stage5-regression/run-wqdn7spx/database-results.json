@@ -1,0 +1,78 @@
+{
+  "result": "PASS",
+  "protected_tables_unchanged": {
+    "market_observations": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "raw_observations": {
+      "rows": 10,
+      "sha256": "ce3747367db29a12ac3fbd9097bdf2e277dec1e4349faebf864e982fd73a299c"
+    },
+    "observation_arrivals": {
+      "rows": 10,
+      "sha256": "d4324f0951478cefe8f40e9b5b94411dc65681ccd7bc1a3e4877ef3be4a48ede"
+    },
+    "paper_accounts": {
+      "rows": 1,
+      "sha256": "51402641552dc79469a9d746a619e2e69386ab2409a16b4a3b40aa59f5e8b84f"
+    },
+    "paper_orders": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "paper_fills": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "paper_pnl_history": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "decision_snapshots": {
+      "rows": 2,
+      "sha256": "e74475c8821cdd1e230681953832f48b1267ba187ce57d25d03737625b8c76d3"
+    },
+    "ai_decisions": {
+      "rows": 1,
+      "sha256": "d0c0123f2955ad7dcf4a8a92505e2e9d0d2eb48b3d9a4869f6795d6815b19c6c"
+    },
+    "decision_review_claims": {
+      "rows": 1,
+      "sha256": "e07b6b0affa1df39b95a7d7efbcb1645c7ec437f44dcab71e4984212425b6723"
+    },
+    "decision_reviews": {
+      "rows": 1,
+      "sha256": "657bb9ad27d16831fbe20cfd2d2925e5def1e7ab958d7f7ad3bb5ae1e7fb9fb4"
+    },
+    "bot_runs": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "bot_start_requests": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "bot_steps": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "bot_order_links": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "bot_events": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  },
+  "raw_observations": 10,
+  "arrival_events": 10,
+  "orders": 0,
+  "fills": 0,
+  "saved_analyst_records": 1,
+  "saved_reviewer_records": 1,
+  "pnl_rows_unchanged": true,
+  "bot_rows_unchanged": true,
+  "verification_kind": "Offline deterministic fixture; browser microphone/WebRTC doubles, no real audio"
+}

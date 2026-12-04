@@ -1,0 +1,29 @@
+{
+  "result": "PASS",
+  "checks": [
+    {
+      "run": "browser/run-8wetphcx",
+      "port": 52961,
+      "connection_result": 61,
+      "closed": true
+    },
+    {
+      "run": "browser/run-8wetphcx",
+      "port": 52962,
+      "connection_result": 61,
+      "closed": true
+    },
+    {
+      "run": "trading-regression/run-lna7in9k",
+      "port": 53084,
+      "connection_result": 61,
+      "closed": true
+    },
+    {
+      "run": "trading-regression/run-lna7in9k",
+      "port": 53085,
+      "connection_result": 61,
+      "closed": true
+    }
+  ]
+}

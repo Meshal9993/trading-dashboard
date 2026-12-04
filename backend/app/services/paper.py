@@ -42,19 +42,36 @@ def balances_after_fill(cash, shares, side, quantity, price_micros):
     return cash, shares
 
 
-def execute_paper_order(repository, pnl, connection, order, account, observation, price_micros, executed_at):
+def execute_paper_order(repository, pnl, connection, order, account, observation, price_micros, executed_at,
+                        *, guard=None, on_result=None):
     """Apply one queued order inside the caller's SQLite write transaction."""
+    stored = connection.execute("SELECT status FROM paper_orders WHERE id=?", (order["id"],)).fetchone()
+    if stored is None or stored["status"] != "pending":
+        return  # A stale/retried queue item cannot execute or rewrite a final order.
     side = order["side"]
     quantity = account["shares"] if side == "close" else order["quantity"]
+    if guard is not None:
+        reason = guard(connection, order, account, observation, price_micros, executed_at)
+        if reason is False:
+            return  # An ineligible bot observation waits for a later eligible one.
+        if reason:
+            repository.reject(connection, order["id"], reason)
+            if on_result is not None:
+                on_result(connection, order, observation, status="rejected", reason=reason)
+            return
     try:
         cash, shares = balances_after_fill(account["cash_micros"], account["shares"], side, quantity, price_micros)
     except ValueError as error:
         repository.reject(connection, order["id"], str(error))
+        if on_result is not None:
+            on_result(connection, order, observation, status="rejected", reason=str(error))
         return
     repository.fill(connection, order, observation, quantity, price_micros, cash, shares, executed_at)
     pnl.fill(connection, account_id=account["id"], order_id=order["id"], side=side, quantity=quantity,
              cash=cash, shares=shares, price=price_micros, event_time=executed_at,
              price_time=observation["source_time_utc"])
+    if on_result is not None:
+        on_result(connection, order, observation, status="filled")
 
 
 class PaperTrading:
@@ -62,6 +79,8 @@ class PaperTrading:
         self.repository = repository
         self.clock = clock
         self.pnl = PaperPnL(repository.database)
+        self.order_guard = None
+        self.order_outcome = None
 
     def account(self, connection, account_id):
         account = self.repository.account(connection, account_id)
@@ -94,24 +113,28 @@ class PaperTrading:
     def submit(self, account_id, request):
         with self.repository.database.connect() as connection:
             connection.execute("BEGIN IMMEDIATE")
-            account = self.account(connection, account_id)
-            request_id = str(request.request_id)
-            existing = self.repository.order_for_request(connection, account_id, request_id)
-            if existing:
-                if existing["side"] != request.side or (
-                    request.side != "close" and existing["quantity"] != request.quantity
-                ):
-                    raise PaperConflict("Request ID already used for a different order")
-            else:
-                quantity = account["shares"] if request.side == "close" else request.quantity
-                rejection = None
-                if request.side != "buy" and not 0 < quantity <= account["shares"]:
-                    rejection = "Insufficient shares"
-                elif request.side == "buy" and account["cash_micros"] == 0:
-                    rejection = "Insufficient cash"
-                self.repository.insert_order(connection, account, request_id, request.side, quantity,
-                                             iso_utc(self.clock()), rejection)
-            return self._snapshot(connection, account_id)
+            return self.submit_in_transaction(connection, account_id, request)
+
+    def submit_in_transaction(self, connection, account_id, request):
+        """Use the same order rules inside a caller-owned SQLite transaction."""
+        account = self.account(connection, account_id)
+        request_id = str(request.request_id)
+        existing = self.repository.order_for_request(connection, account_id, request_id)
+        if existing:
+            if existing["side"] != request.side or (
+                request.side != "close" and existing["quantity"] != request.quantity
+            ):
+                raise PaperConflict("Request ID already used for a different order")
+        else:
+            quantity = account["shares"] if request.side == "close" else request.quantity
+            rejection = None
+            if request.side != "buy" and not 0 < quantity <= account["shares"]:
+                rejection = "Insufficient shares"
+            elif request.side == "buy" and account["cash_micros"] == 0:
+                rejection = "Insufficient cash"
+            self.repository.insert_order(connection, account, request_id, request.side, quantity,
+                                         iso_utc(self.clock()), rejection)
+        return self._snapshot(connection, account_id)
 
     def observe_live(self, connection, recorded):
         # The quote and any resulting account change share the raw writer's transaction.
@@ -179,7 +202,8 @@ class PaperTrading:
                 if account_id == "live" and observation["receipt_time_utc"] <= order["submitted_at"]:
                     continue
                 current = self.account(connection, account_id)
-                execute_paper_order(self.repository, self.pnl, connection, order, current, observation, price_micros, executed_at)
+                execute_paper_order(self.repository, self.pnl, connection, order, current, observation, price_micros, executed_at,
+                                    guard=self.order_guard, on_result=self.order_outcome)
         self.repository.advance(connection, account_id, sequence, newest)
 
     @staticmethod

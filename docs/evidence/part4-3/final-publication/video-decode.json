@@ -1,0 +1,15 @@
+{
+  "between_30_and_60_seconds" : 1,
+  "duration_seconds" : 48.659999999999997,
+  "playback_decode" : "PASS",
+  "tracks" : [
+    {
+      "decode_status" : "completed",
+      "decoded_sample_buffers" : 1928,
+      "height" : 1654,
+      "nominal_frame_rate" : 39.596305847167969,
+      "type" : "vide",
+      "width" : 1718
+    }
+  ]
+}

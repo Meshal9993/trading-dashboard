@@ -1,0 +1,23 @@
+INFO:     Started server process [11265]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:51187 (Press CTRL+C to quit)
+INFO:     127.0.0.1:51195 - "GET /health/smoke-ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51199 - "GET /health/smoke-ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51209 - "GET /paper/accounts/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51212 - "WebSocket /ws/candles?symbol=AAPL&timeframe=1m&sma_short=9&sma_long=21" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51215 - "WebSocket /ws/candles?symbol=AAPL&timeframe=1m&sma_short=2&sma_long=3" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     127.0.0.1:51213 - "GET /history?symbol=AAPL&timeframe=1m&dataset=auto&sma_short=2&sma_long=3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51216 - "POST /api/decision-snapshots HTTP/1.1" 201 Created
+INFO:     127.0.0.1:51217 - "GET /api/decision-snapshots/ds_735b781fb132ad9d323deac8525f7f066084ea19794e4b008cb27820e327a2a0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51218 - "POST /api/decisions HTTP/1.1" 201 Created
+INFO:     127.0.0.1:51217 - "POST /test/stage2/future HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51219 - "POST /api/vision HTTP/1.1" 201 Created
+INFO:     connection closed
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [11265]

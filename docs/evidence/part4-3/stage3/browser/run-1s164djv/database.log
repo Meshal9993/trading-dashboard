@@ -1,0 +1,24 @@
+{
+  "result": "PASS",
+  "canonical_review_claims": 5,
+  "completed_reviews": 5,
+  "review_statuses": [
+    "approved",
+    "rejected",
+    "rejected",
+    "provider_unavailable",
+    "invalid_output"
+  ],
+  "unsafe_reviewer_verdict": "APPROVE",
+  "unsafe_python_valid": false,
+  "frozen_close_after_later_revision": 19,
+  "frozen_observations": 10,
+  "arrival_count_after_revision": 11,
+  "same_png_in_vision_and_reviews": true,
+  "png_sha256": "9e77ecbe73927654ae958e2edf0945002bfed37ed4bb69f6e0c7c4949b5bb427",
+  "orders": 0,
+  "fills": 0,
+  "pnl_entries": 0,
+  "cash_micros": 1000000000,
+  "shares": 0
+}

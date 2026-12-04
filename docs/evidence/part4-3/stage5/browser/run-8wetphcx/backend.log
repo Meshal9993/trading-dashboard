@@ -1,0 +1,66 @@
+INFO:     Started server process [21510]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:52961 (Press CTRL+C to quit)
+INFO:     127.0.0.1:52969 - "GET /health/smoke-ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52973 - "GET /health/smoke-ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52983 - "GET /paper/accounts/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52984 - "GET /api/bot/status?account_id=live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52987 - "WebSocket /ws/candles?symbol=AAPL&timeframe=1m&sma_short=9&sma_long=21" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:52990 - "WebSocket /ws/candles?symbol=AAPL&timeframe=1m&sma_short=2&sma_long=3" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     127.0.0.1:52989 - "GET /history?symbol=AAPL&timeframe=1m&dataset=auto&sma_short=2&sma_long=3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52991 - "POST /api/decision-snapshots HTTP/1.1" 201 Created
+INFO:     127.0.0.1:52992 - "GET /api/decision-snapshots/ds_39f290aaea93c11a23acd446bac6f58a408dbefdb7e84ed837292527592d1d1d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52993 - "POST /api/decisions HTTP/1.1" 201 Created
+INFO:     127.0.0.1:52995 - "POST /api/reviews HTTP/1.1" 201 Created
+INFO:     127.0.0.1:52992 - "POST /api/decision-snapshots HTTP/1.1" 201 Created
+INFO:     127.0.0.1:52996 - "POST /test/stage5/baseline HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52992 - "GET /test/stage5/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52998 - "GET /api/voice/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53000 - "POST /api/voice/sessions HTTP/1.1" 201 Created
+INFO:     127.0.0.1:52992 - "GET /api/voice/sessions/b151a38a-b1dc-46d9-a195-4d20ffa387c0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53002 - "POST /api/voice/sessions/b151a38a-b1dc-46d9-a195-4d20ffa387c0/question HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53004 - "POST /api/voice/sessions/b151a38a-b1dc-46d9-a195-4d20ffa387c0/question HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53006 - "POST /api/voice/sessions/b151a38a-b1dc-46d9-a195-4d20ffa387c0/question HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53008 - "POST /api/voice/sessions/b151a38a-b1dc-46d9-a195-4d20ffa387c0/stop HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52992 - "POST /test/stage5/mode/webrtc HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53010 - "GET /api/voice/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53012 - "POST /api/voice/sessions HTTP/1.1" 201 Created
+INFO:     127.0.0.1:53014 - "GET /api/bot/status?account_id=live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53016 - "POST /api/voice/sessions/e86dca77-39e5-4ff7-8c94-f5f9bee62cce/stop HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52992 - "GET /test/stage5/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53019 - "GET /api/voice/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53021 - "POST /api/voice/sessions/4bd3b95d-d87d-46ec-ad38-049e7a24a02f/stop HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52992 - "GET /test/stage5/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53023 - "GET /api/voice/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53025 - "POST /api/voice/sessions HTTP/1.1" 201 Created
+INFO:     127.0.0.1:53027 - "POST /api/voice/sessions/78b48a99-fdab-4746-a475-3b87501ae511/stop HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53029 - "GET /api/voice/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53031 - "POST /api/voice/sessions HTTP/1.1" 201 Created
+INFO:     127.0.0.1:53033 - "POST /api/voice/sessions/a1a4556b-c328-443e-8c34-08249a57ebbf/stop HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53035 - "GET /api/voice/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53037 - "POST /api/voice/sessions HTTP/1.1" 201 Created
+INFO:     127.0.0.1:53042 - "GET /api/bot/status?account_id=live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53041 - "POST /api/voice/sessions/849886dd-3d8f-4181-9393-289bdac51419/stop HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53044 - "GET /api/voice/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53046 - "POST /api/voice/sessions HTTP/1.1" 201 Created
+INFO:     127.0.0.1:53048 - "GET /api/decision-snapshots/ds_b8e3f75854e42ee5468ceb097376879f29467fbe57c292c06076e1810873ca30 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53050 - "POST /api/voice/sessions/3c38a5d4-f41f-4028-bcb6-2101662dd04a/stop HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53052 - "GET /api/decisions/90e840f3-46a8-437a-a30d-210e427a2cf4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53054 - "GET /api/decision-snapshots/ds_39f290aaea93c11a23acd446bac6f58a408dbefdb7e84ed837292527592d1d1d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52992 - "GET /api/decision-snapshots/ds_39f290aaea93c11a23acd446bac6f58a408dbefdb7e84ed837292527592d1d1d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52996 - "GET /api/voice/sessions/b151a38a-b1dc-46d9-a195-4d20ffa387c0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52992 - "GET /test/stage5/unchanged HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53056 - "GET /api/voice/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53058 - "POST /api/voice/sessions HTTP/1.1" 201 Created
+INFO:     connection closed
+INFO:     127.0.0.1:53060 - "POST /api/voice/sessions/2619e0bd-6704-4ac6-9f97-7581676a4fd3/stop HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52992 - "GET /test/stage5/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52996 - "GET /test/stage5/unchanged HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [21510]

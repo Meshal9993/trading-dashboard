@@ -1,0 +1,21 @@
+{
+  "result": "PASS",
+  "actual_workstation_chart": true,
+  "snapshot_id": "ds_88903a4a2c08e7d33a30a7cc2d47e3697b2a97a0748dd6a72f1db04e5f1ff01d",
+  "cutoff": "2026-11-10T20:51:03.511861+00:00",
+  "crossover": "none",
+  "image": "frozen-chart.png",
+  "providers": "injected offline mocks; outbound HTTP forbidden",
+  "live_quota": {
+    "enabled": true,
+    "run_id": "ba987186-585e-4058-9a50-026dcc1d0b1c",
+    "budget_usd": "1",
+    "accounted_usd": "0",
+    "remaining_usd": "1",
+    "nonvoice_attempts": 0,
+    "voice_attempts": 0,
+    "active": false,
+    "requests": []
+  },
+  "browser_errors": []
+}

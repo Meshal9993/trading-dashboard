@@ -1,0 +1,17 @@
+Chrome debugging target ready after 299 ms.
+[]
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Export must contain actual colored candle pixels
+    at file:///Users/alqufaidi/Desktop/trading-dashboard/backend/tests/evidence/stage2_browser.mjs:231:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

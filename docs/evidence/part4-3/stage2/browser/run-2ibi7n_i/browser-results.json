@@ -1,0 +1,28 @@
+{
+  "result": "PASS",
+  "snapshot_id": "ds_29acbf91d9eec1554c94dfaf7c1d1a2c309722656cded6335ea0094c4a1dc2ed",
+  "frozen_candles": 5,
+  "later_live_candles": 6,
+  "snapshot_close": 19,
+  "later_live_close": 999,
+  "image": {
+    "width": 1296,
+    "height": 556,
+    "green": 6572,
+    "red": 2643
+  },
+  "mock_vision": "BUY/up/sufficient",
+  "grounded_answers": [
+    "Verified answer: Python calculated short SMA (2) = 16.0, long SMA (3) = 13.0, crossover = up.",
+    "Verified answer: Frozen simulated account live: cash $1000.000000, 0 shares; 0 recorded orders, 0 filled. No order was placed by this question.",
+    "Verified answer: Frozen simulated P&L: realized $0.000000, unrealized $0.000000, total $0.000000; valuation status flat.",
+    "Verified answer: Saved decision 50b60904-743e-4435-9f9c-501fd6e59bc5: status valid, proposal BUY, quantity 1. Stage 1 proposals create no orders.",
+    "Verified answer: The saved evidence does not establish an answer to this question. This read-only assistant cannot place trades or provide future prices."
+  ],
+  "unavailable_condition": "simulated mock vision failure",
+  "orders": 0,
+  "cash_micros": 1000000000,
+  "shares": 0,
+  "uncaught_browser_errors": [],
+  "responsive_mobile": true
+}

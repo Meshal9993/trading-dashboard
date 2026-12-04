@@ -1,0 +1,27 @@
+{
+  "branch": "part4-3",
+  "main_unchanged": true,
+  "part4_2_unchanged": true,
+  "report_unchanged": true,
+  "saved_database_and_sidecars_unchanged": true,
+  "test_server_ports_closed": [
+    51275,
+    51276,
+    51323,
+    51324
+  ],
+  "backend_tests": "355 passed in 7.28s",
+  "frontend_tests": "102 passed in 829ms",
+  "production_build": "PASS in 794ms",
+  "stage2_browser": "PASS",
+  "existing_trading_browser": "PASS",
+  "live_model_calls": "not performed; real adapters hard-disabled",
+  "dependencies_installed": false,
+  "test_port_probes": {
+    "51275": "connection_refused",
+    "51276": "connection_refused",
+    "51323": "connection_refused",
+    "51324": "connection_refused"
+  },
+  "preservation_rechecked_after_final_backend_suite": true
+}

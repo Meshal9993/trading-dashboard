@@ -2,6 +2,7 @@ import { mount } from '@vue/test-utils'
 import { beforeEach, afterEach, expect, it, vi } from 'vitest'
 import MarketChart from '../src/components/MarketChart.vue'
 import { candle } from './fixtures'
+import { frozenSnapshot, frozenProps, validPng } from './chartCaptureFixtures'
 
 const api = vi.hoisted(() => {
   const series = () => ({ setData: vi.fn(), update: vi.fn(), priceScale: () => ({ applyOptions: vi.fn() }) })
@@ -9,7 +10,7 @@ const api = vi.hoisted(() => {
     candles: series(), volume: series(), shortSma: series(), longSma: series(),
     seriesCount: 0, markers: { setMarkers: vi.fn(), detach: vi.fn() },
     scale: { fitContent: vi.fn(), getVisibleLogicalRange: vi.fn(() => ({ from: 0, to: 10 })), setVisibleLogicalRange: vi.fn() },
-    remove: vi.fn(),
+    remove: vi.fn(), takeScreenshot: vi.fn(),
   }
 })
 vi.mock('lightweight-charts', () => ({
@@ -20,15 +21,16 @@ vi.mock('lightweight-charts', () => ({
       if (type === 'line') return api.seriesCount++ === 0 ? api.shortSma : api.longSma
       return api[type]
     },
-    timeScale: () => api.scale, panes: () => [{}, { setHeight: vi.fn() }], remove: api.remove, applyOptions: vi.fn(), subscribeCrosshairMove: vi.fn(),
+    timeScale: () => api.scale, panes: () => [{}, { setHeight: vi.fn() }], remove: api.remove, applyOptions: vi.fn(), subscribeCrosshairMove: vi.fn(), takeScreenshot: api.takeScreenshot,
   }),
 }))
 let wrapper
 beforeEach(() => {
   api.seriesCount = 0
   vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} })
+  vi.stubGlobal('requestAnimationFrame', callback => { queueMicrotask(() => callback(0)); return 1 })
 })
-afterEach(() => { wrapper?.unmount(); vi.unstubAllGlobals() })
+afterEach(() => { wrapper?.unmount(); vi.restoreAllMocks(); vi.unstubAllGlobals() })
 it('plots OHLC and volume at source timestamps, then updates revisions', async () => {
   wrapper = mount(MarketChart, { props: { observations: [candle()] } })
   const time = Date.parse(candle().event_time) / 1000
@@ -84,4 +86,51 @@ it('draws the instructor example with warm-up gaps and only the two confirmed ma
   expect(api.shortSma.setData).toHaveBeenLastCalledWith([])
   expect(api.longSma.setData).toHaveBeenLastCalledWith([])
   expect(api.markers.setMarkers).toHaveBeenLastCalledWith([])
+})
+
+it('exports the actual matched frozen chart after rendering its candles and SMAs', async () => {
+  const snapshot = frozenSnapshot()
+  const screenshot = document.createElement('canvas')
+  screenshot.width = 800; screenshot.height = 400
+  api.takeScreenshot.mockReturnValue(screenshot)
+  const context = { fillRect: vi.fn(), fillText: vi.fn(), drawImage: vi.fn() }
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(context)
+  vi.spyOn(HTMLCanvasElement.prototype, 'toDataURL').mockReturnValue(validPng())
+  wrapper = mount(MarketChart, { props: frozenProps(snapshot) })
+  const image = await wrapper.vm.captureSnapshot(snapshot)
+  expect(image).toMatch(/^data:image\/png;base64,/)
+  expect(api.takeScreenshot).toHaveBeenCalledTimes(1)
+  expect(context.drawImage).toHaveBeenCalledWith(screenshot, 0, expect.any(Number))
+  expect(api.shortSma.setData).toHaveBeenLastCalledWith([{ time: Date.parse(snapshot.candle.timestamp) / 1000, value: 16 }])
+})
+
+it('refuses a live chart or future additions before producing any screenshot', async () => {
+  const snapshot = frozenSnapshot()
+  wrapper = mount(MarketChart, { props: { ...frozenProps(snapshot), mode: 'live' } })
+  await expect(wrapper.vm.captureSnapshot(snapshot)).rejects.toThrow(/match/)
+  await wrapper.setProps(frozenProps(snapshot))
+  await wrapper.setProps({ observations: [...frozenProps(snapshot).observations, candle({ event_time: '2026-11-09T15:06:00Z' })] })
+  await expect(wrapper.vm.captureSnapshot(snapshot)).rejects.toThrow(/match/)
+  expect(api.takeScreenshot).not.toHaveBeenCalled()
+})
+
+it('rechecks the frozen match after waiting for the canvas to draw', async () => {
+  const frames = []
+  vi.stubGlobal('requestAnimationFrame', callback => { frames.push(callback); return frames.length })
+  const snapshot = frozenSnapshot()
+  wrapper = mount(MarketChart, { props: frozenProps(snapshot) })
+  const capture = wrapper.vm.captureSnapshot(snapshot)
+  const assertion = expect(capture).rejects.toThrow(/changed|match/)
+  frames.shift()(0)
+  await wrapper.setProps({ sma: { ...frozenProps(snapshot).sma, points: [] } })
+  frames.shift()(0)
+  await assertion
+  expect(api.takeScreenshot).not.toHaveBeenCalled()
+})
+
+it('shows a clear capture failure when the chart has no export pixels', async () => {
+  api.takeScreenshot.mockReturnValue(null)
+  const snapshot = frozenSnapshot()
+  wrapper = mount(MarketChart, { props: frozenProps(snapshot) })
+  await expect(wrapper.vm.captureSnapshot(snapshot)).rejects.toThrow(/visible pixels/)
 })

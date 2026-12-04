@@ -1,102 +1,173 @@
-# IST 402 — Assignment 4, Part 4.2
-## Indicators, Simulated Trading, and Backtesting
+# IST 402 — Assignment 4, Part 4.3
+## AI-Assisted Automated Trading and Interaction
 
 **Student:** Meshal Alqufaidi
 
 **GitHub Repository:** https://github.com/Meshal9993/trading-dashboard
 
-**Branch:** part4-2
+**Branch:** part4-3
 
-**Submission Commit SHA:** `10f6e7c40b5b380be202b034cb8309126a9cce6d`
+**Submission Commit SHA:** Pending final commit.
 
-### 1. Project Overview
+## 1. Project Overview
 
-For Part 4.2, I improved my trading dashboard by adding technical indicators, simulated trading, profit and loss calculations, and backtesting. The application uses Vue 3, FastAPI, and SQLite.
+For Part 4.3, I improved my trading dashboard by adding artificial intelligence features. The goal of this part was to help the application analyze market data, suggest trading decisions, review those decisions, and support simulated trading.
 
-The goal was to understand how trading signals are calculated and how a simulated strategy performs using recorded market data.
+I also added a chatbot, chart image analysis, and a live voice interface. The application continues to use Vue 3 for the frontend, FastAPI for the backend, and SQLite to save information.
 
-### 2. Completed Features
+All trading in this project is simulated. The application does not place real trades.
 
-**SMA Indicators**
+## 2. Completed Features
 
-I have included two Simple Moving Averages (SMA) with customizable time periods. Both SMA lines and their crossover points are shown on the dashboard.
+### AI Decision API
 
-Calculations are done with the help of completed candlesticks only. I have checked my calculations even when replaying the chart.
+I created an AI Decision API that uses saved market data, SMA indicators, and the simulated trading account.
 
-**Simulated Trading**
+The system can request three trading decisions: Buy, Sell, or Hold. It also saves the decision, explanation, and related market information in SQLite.
 
-I introduced an account that allows players to trade without spending real cash through paper trading.
+Before accepting a decision, Python checks the response to make sure it is valid. For example, the application rejects incorrect responses, unsupported symbols, and orders that do not have enough money or shares.
 
-The software keeps track of the cash, stocks, orders, and transactions done through SQLite.
+### Independent AI Review
 
-**Profit and Loss**
+I added a second AI reviewer to check the proposed trading decision.
 
-Calculations of profit made, profit not made, and total profit/loss have been incorporated.
+The reviewer uses the same saved market information as the first model. It can approve or reject the proposal and explain its answer.
 
-The account balance and Profit & Loss information is presented in the dashboard. The calculation of gains/losses is based on the weighted average cost of purchase.
-**Backtesting**
+Python also performs its own safety checks. Even when the two AI models approve a trade, Python can reject it if the trade is not valid.
 
-The backtest component I have developed backtests the SMA crossing strategy on recorded data.
+### Automated Trading Bot
 
-This includes specifying the dates when testing occurs, starting balance, and the lengths of the SMAs. This component provides users with trading signals, completed trades, ending balance, and equity curve.
-### 3. Design Decisions
+I connected the decision system to the paper trading simulation.
 
+The trading bot uses SMA crossover signals, AI decisions, and review results before taking a simulated action.
 
+I added Start and Stop buttons so users can control the bot. The system also prevents duplicate trades and records actions in SQLite.
 
-In paper trading, orders are based on the next eligible price seen rather than making an assumption that the order is made at an earlier price.
+The dashboard shows decisions, simulated transactions, account balances, and profit or loss.
 
-Backtesting utilizes only data available at each decision point. This is to avoid using future data when generating signals for the application.
+### AI Chatbot
 
-It is also separated from the usual simulated trading account to avoid any changes to stored account balances during testing.
+I added a chatbot that helps users understand the trading dashboard.
 
-### 4. Testing and Verification
+Users can ask questions about saved market data, SMA indicators, trading decisions, and simulated account activity.
 
-I tested the indicators, paper trading, P&L calculations, and backtesting.
+The chatbot receives information from the application instead of answering without context. It cannot directly execute trades.
 
-**Final results:**
+### Vision AI
 
-- Backend: 223 tests passed.
-- Frontend: 60 tests passed.
+I added a feature that captures an image of the trading chart.
+
+The application connects the chart image with a saved market snapshot. The vision system can use this information to explain the chart and SMA indicators.
+
+The image analysis is separate from the trading execution system.
+
+### Live Voice Interface
+
+I added a voice interface using WebRTC.
+
+The interface includes microphone controls, Start and Stop buttons, connection information, and error handling.
+
+The voice system is designed to help users ask questions about saved trading decisions and account results. It has read-only access and cannot place trades.
+
+The interface and its failure handling were tested with simulated voice connections. A real microphone and live spoken response have not yet been verified.
+
+## 3. Design Decisions
+
+One important design decision was keeping Python responsible for trading safety. AI models can suggest decisions, but their responses do not automatically become orders.
+
+I also used frozen snapshots of market data. This means the application saves the information used for a decision, even if market data changes later.
+
+SQLite records the decisions, reviews, simulated actions, and results. This makes it easier to understand what happened.
+
+The automated bot uses the existing paper trading system from Part 4.2. It does not connect to a real brokerage account.
+
+I also separated the mock AI providers from the real OpenAI providers. This allowed me to develop and test the application without paying for every test.
+
+## 4. Development Process
+
+I completed this project in several stages.
+
+First, I added the Decision API and saved market snapshots. Next, I created the chatbot and chart image analysis features.
+
+After that, I added an independent review system. I then connected the approved decisions to the automated simulated trading bot.
+
+I also developed the WebRTC voice interface and added controls for connection failures and session cleanup.
+
+Finally, I prepared real OpenAI provider connections and added request limits, usage records, and additional safety checks.
+
+I tested each major feature before moving to the next stage.
+
+## 5. Testing and Verification
+
+I tested the application using automated backend, frontend, and browser tests.
+
+**Final Stage 6A verification results:**
+
+- Backend: 715 tests passed.
+- Frontend: 208 tests passed.
 - Production build: passed.
-- Browser smoke tests: passed.
-- GitHub Actions: passed.
+- Five browser regression workflows: passed.
+- Credential and database protection checks: passed.
 
-For the SMA calculations, I verified the instructor's example with upward crossover values of 16 and 13 and downward crossover values of 4 and 9.
+The tests included invalid AI responses, unavailable providers, duplicate decisions, trading safety checks, and saved data after restart.
 
-For paper trading, I tested buying four shares at $100, selling one at $110, and closing three at $105. The account finished with $1,025 and zero shares.
+For the automated trading bot, I verified the instructor's paper trading example. The account completed three simulated fills and ended with $1,025 in cash and $25 in realized profit.
 
-For profit and loss, the final realized profit was $25.
+I also tested that Stop can prevent pending orders and late AI responses from causing simulated trades.
 
-For backtesting, I tested the SMA crossover strategy using a $1,000 starting balance. The application bought one share at $17 and sold it at $5. The final account equity was $988, with a $12 loss.
+For the voice system, I tested connection failures, Stop behavior, and cleanup using mock WebRTC connections.
 
-I also verified that repeated tests produced the same results and did not change the original paper trading account.
+During live-verification preparation, the application successfully authenticated to the provider using a non-inference request. I also prepared a historical AAPL snapshot and a matching chart image.
 
-### 5. Limitations
+However, I did not complete paid AI inference or a real live voice session. Therefore, the successful automated tests do not prove that real model responses and microphone audio work correctly.
 
-The strategy currently implemented is based on AAPL, and operates with a hypothetical long-only trading account.
+## 6. Limitations
 
-The strategy involves trading full shares with no trading costs or slippage. Orders may remain pending or be rejected. Successful simulated fills execute the full order quantity. One-share entries are applied to backtesting.
+The main limitation is that most functional testing used mock AI providers instead of live models.
 
-SMA, paper trading, P&L, and backtesting tests used constructed offline fixtures. No confirmation of real-time market delay and paper trading powered by Yahoo was provided.
+The real analyst, reviewer, chatbot, and vision adapters were prepared, but their actual model responses were not verified during the completed tests.
 
-Backtesting shows how the strategy performed on the selected historical data, but it does not guarantee future trading performance.
+The live voice interface was also tested using simulated browser connections. Actual microphone input, spoken output, and remote session closure still need verification.
 
-### 6. Supporting Documentation and Evidence
+The application currently focuses on AAPL. Trading remains simulated and assumes simplified execution conditions, including no trading fees or slippage.
 
-- [README](https://github.com/Meshal9993/trading-dashboard/blob/part4-2/README.md)
-- [Design Pipeline](https://github.com/Meshal9993/trading-dashboard/blob/part4-2/docs/design-pipeline.md)
-- [Verification Results](https://github.com/Meshal9993/trading-dashboard/blob/part4-2/docs/verification.md)
-- [Part 4.2 Evidence](https://github.com/Meshal9993/trading-dashboard/tree/part4-2/docs/evidence/part4-2)
-- [GitHub Actions Results](https://github.com/Meshal9993/trading-dashboard/actions/runs/44643421817)
+The automated bot requires an active application environment and uses safety controls that limit when simulated trades are allowed.
 
-### 7. Demonstration Video
+These limitations mean the project demonstrates the system design and tested application behavior, but not a fully verified live AI trading workflow.
 
-[Watch the Part 4.2 Demonstration](https://github.com/Meshal9993/trading-dashboard/blob/part4-2/docs/evidence/part4-2/final-demo.mov)
+## 7. Supporting Documentation and Evidence
 
-The video shows the SMA indicators, paper trading controls, P&L history, and backtesting results.
+**GitHub repository:** https://github.com/Meshal9993/trading-dashboard
 
-The video is approximately 63 seconds long. Some filmed trade requests remained pending or were rejected, while separate automated tests verified the successful trade sequence and accounting results.
+**Source branch:** part4-3
 
-### 8. Conclusion
+Supporting project files:
 
-This project helped me understand how trading indicators work and how simulated trading can be tested. I learned how to calculate moving averages, record paper trades, measure profits and losses, and evaluate a strategy using historical market data.
+- [README](https://github.com/Meshal9993/trading-dashboard/blob/part4-3/README.md)
+- [Design Documentation](https://github.com/Meshal9993/trading-dashboard/blob/part4-3/docs/design.md)
+- [Design Pipeline](https://github.com/Meshal9993/trading-dashboard/blob/part4-3/docs/design-pipeline.md)
+- [Verification Results](https://github.com/Meshal9993/trading-dashboard/blob/part4-3/docs/verification.md)
+- [Stage 1 — Decision API Evidence](https://github.com/Meshal9993/trading-dashboard/tree/part4-3/docs/evidence/part4-3/stage1)
+- [Stage 2 — Chatbot and Vision Evidence](https://github.com/Meshal9993/trading-dashboard/tree/part4-3/docs/evidence/part4-3/stage2)
+- [Stage 3 — Independent Review Evidence](https://github.com/Meshal9993/trading-dashboard/tree/part4-3/docs/evidence/part4-3/stage3)
+- [Stage 4 — Automated Trading Evidence](https://github.com/Meshal9993/trading-dashboard/tree/part4-3/docs/evidence/part4-3/stage4)
+- [Stage 5 — Voice Interface Evidence](https://github.com/Meshal9993/trading-dashboard/tree/part4-3/docs/evidence/part4-3/stage5)
+- [Stage 6 — Final Verification Evidence](https://github.com/Meshal9993/trading-dashboard/tree/part4-3/docs/evidence/part4-3/stage6)
+
+## 8. Demonstration Video
+
+**Video:** [Part 4.3 Final Demonstration](https://github.com/Meshal9993/trading-dashboard/blob/part4-3/docs/evidence/part4-3/final-demo.mov)
+
+The demonstration video is 48.66 seconds long. It shows the Part 4.3 dashboard, saved market data, timeframe and SMA controls, feed status, and simulated-account panel.
+
+The video and supporting evidence are stored in the GitHub repository.
+
+## 9. Conclusion
+
+Part 4.3 helped me learn how AI can be connected to a trading application.
+
+I learned how to create AI decision systems, check model responses, use saved market information, and connect decisions to simulated trading.
+
+I also learned how to add a chatbot, chart image analysis, and a voice interface.
+
+The most important lesson I learned is that AI decisions should always be checked before they are used in an application, especially when the application involves trading.

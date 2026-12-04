@@ -1,0 +1,23 @@
+{
+  "result": "PASS",
+  "snapshot_id": "ds_093948b8e14eba5c719e1b2d998c96e20795cb0ad2031750aaf59b90542c306d",
+  "approved_review_id": "2b98639e-8140-4d4e-bf74-7bda590e27fc",
+  "case_statuses": [
+    "approved",
+    "rejected",
+    "rejected",
+    "provider_unavailable",
+    "invalid_output"
+  ],
+  "reviewer_calls": 5,
+  "analyst_calls": 5,
+  "duplicate_calls_suppressed": true,
+  "changed_evidence_conflicted": true,
+  "frozen_close_after_revision": 19,
+  "unsafe_reviewer_approved_python_rejected": true,
+  "recorded_review_reloaded": true,
+  "cash_micros": 1000000000,
+  "shares": 0,
+  "orders": 0,
+  "uncaught_browser_errors": []
+}

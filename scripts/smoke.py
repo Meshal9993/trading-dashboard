@@ -124,12 +124,22 @@ def wait_ready(url, token, process, log_name):
     raise RuntimeError(f"Server did not return this run's fixture token. See {log_name}.")
 
 
-def workstation(output):
+def workstation(output, scenario="part4-2"):
     node, chrome, vite = prerequisites()
     before = saved_database_fingerprints()
     processes = []
     failure = None
-    offline = {"YAHOO_FEED_ENABLED": "false", "YAHOO_STREAM_ENABLED": "false"}
+    offline = {"YAHOO_FEED_ENABLED": "false", "YAHOO_STREAM_ENABLED": "false",
+               "AI_DECISION_PROVIDER": "mock", "AI_TEXT_PROVIDER": "mock", "AI_VISION_PROVIDER": "mock",
+               "AI_REVIEWER_PROVIDER": "mock", "VOICE_PROVIDER": "mock", "VOICE_LIVE_ENABLED": "false",
+               "LIVE_VERIFICATION_ENABLED": "false"}
+    fixture_module, server_module, database_module, browser_test = {
+        "part4-2": ("backtest_server", "smoke_server", "smoke_database", BROWSER_TEST),
+        "stage2": ("stage2_server", "stage2_server", "stage2_database", ROOT / "backend/tests/evidence/stage2_browser.mjs"),
+        "stage3": ("stage3_server", "stage3_server", "stage3_database", ROOT / "backend/tests/evidence/stage3_browser.mjs"),
+        "stage4": ("stage4_server", "stage4_server", "stage4_database", ROOT / "backend/tests/evidence/stage4_browser.mjs"),
+        "stage5": ("stage5_server", "stage5_server", "stage5_database", ROOT / "backend/tests/evidence/stage5_browser.mjs"),
+    }[scenario]
     with tempfile.TemporaryDirectory(prefix="ist402-smoke-") as temporary:
         temp = Path(temporary)
         database = temp / "fixture.sqlite3"
@@ -141,10 +151,10 @@ def workstation(output):
                "SMOKE_RUN_TOKEN": token, "VITE_BACKEND_TARGET": backend_url, "PYTHONDONTWRITEBYTECODE": "1",
                "NODE_DISABLE_COMPILE_CACHE": "1"}
         try:
-            run_logged([sys.executable, "-m", f"{EVIDENCE_MODULE}.backtest_server", str(database)],
+            run_logged([sys.executable, "-m", f"{EVIDENCE_MODULE}.{fixture_module}", str(database)],
                        env, output / "fixture.log", processes, timeout=30)
             backend = start_process(
-                [sys.executable, "-m", "uvicorn", f"{EVIDENCE_MODULE}.smoke_server:app",
+                [sys.executable, "-m", "uvicorn", f"{EVIDENCE_MODULE}.{server_module}:app",
                  "--host", "127.0.0.1", "--port", str(backend_port)],
                 ROOT, env, output / "backend.log", processes)
             wait_ready(backend_url, token, backend, "backend.log")
@@ -152,7 +162,7 @@ def workstation(output):
                 [node, str(vite), "--host", "127.0.0.1", "--port", str(frontend_port), "--strictPort"],
                 ROOT / "frontend", env, output / "frontend.log", processes)
             wait_ready(frontend_url, token, frontend, "frontend.log")
-            run_logged([node, str(BROWSER_TEST), frontend_url, backend_url, chrome,
+            run_logged([node, str(browser_test), frontend_url, backend_url, chrome,
                         str(temp / "chrome-profile"), str(output)],
                        env, output / "browser.log", processes, timeout=90)
         except (Exception, KeyboardInterrupt) as error:
@@ -163,7 +173,7 @@ def workstation(output):
 
         if failure is None:
             try:
-                run_logged([sys.executable, "-m", f"{EVIDENCE_MODULE}.smoke_database", str(database),
+                run_logged([sys.executable, "-m", f"{EVIDENCE_MODULE}.{database_module}", str(database),
                             str(output / "database-results.json")],
                            env, output / "database.log", processes, timeout=30)
             except (Exception, KeyboardInterrupt) as error:
@@ -190,11 +200,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=ROOT / "artifacts/smoke",
                         help="Parent directory for a fresh output folder per run")
+    parser.add_argument("--scenario", choices=["part4-2", "stage2", "stage3", "stage4", "stage5"], default="part4-2",
+                        help="Run trading, frozen evidence, review, simulated bot or offline voice verification")
     args = parser.parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
     output = Path(tempfile.mkdtemp(prefix="run-", dir=args.output_dir.resolve()))
     try:
-        return workstation(output)
+        return workstation(output, args.scenario)
     except (OSError, RuntimeError) as error:
         (output / "smoke-result.json").write_text(json.dumps({"result": "FAIL", "failure": str(error)}) + "\n")
         print(f"FAIL: {error}\nArtifacts: {output}", file=sys.stderr)

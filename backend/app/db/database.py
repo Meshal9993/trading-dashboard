@@ -5,6 +5,12 @@ from pathlib import Path
 
 from backend.app.db.paper import PAPER_SCHEMA, PNL_SCHEMA
 from backend.app.db.raw_observations import RAW_SCHEMA
+from backend.app.db.decisions import DECISION_SCHEMA
+from backend.app.db.ai_interactions import INTERACTION_SCHEMA
+from backend.app.db.reviews import REVIEW_SCHEMA
+from backend.app.db.bot import BOT_SCHEMA
+from backend.app.db.voice import VOICE_SCHEMA
+from backend.app.db.live_verification import LIVE_VERIFICATION_SCHEMA
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS market_observations (
@@ -53,7 +59,7 @@ class Database:
     def initialize(self):
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with self.connect() as connection:
-            connection.executescript(SCHEMA + RAW_SCHEMA + PAPER_SCHEMA + PNL_SCHEMA)
+            connection.executescript(SCHEMA + RAW_SCHEMA + PAPER_SCHEMA + PNL_SCHEMA + DECISION_SCHEMA + INTERACTION_SCHEMA + REVIEW_SCHEMA + BOT_SCHEMA + VOICE_SCHEMA + LIVE_VERIFICATION_SCHEMA)
 
     def check_health(self):
         with self.connect() as connection:

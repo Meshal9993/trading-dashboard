@@ -1,0 +1,40 @@
+INFO:     Started server process [24069]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:54024 (Press CTRL+C to quit)
+INFO:     127.0.0.1:54041 - "GET /health/smoke-ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54045 - "GET /health/smoke-ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54069 - "GET /paper/accounts/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54070 - "GET /api/bot/status?account_id=live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54076 - "WebSocket /ws/candles?symbol=AAPL&timeframe=1m&sma_short=9&sma_long=21" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54079 - "WebSocket /ws/candles?symbol=AAPL&timeframe=1m&sma_short=2&sma_long=3" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     127.0.0.1:54077 - "GET /history?symbol=AAPL&timeframe=1m&dataset=auto&sma_short=2&sma_long=3 HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     127.0.0.1:54083 - "WebSocket /ws/candles?symbol=AAPL&timeframe=1m&sma_short=3&sma_long=4" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54082 - "GET /history?symbol=AAPL&timeframe=1m&dataset=auto&sma_short=3&sma_long=4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54086 - "POST /backtest/run HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54090 - "POST /backtest/run HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54094 - "POST /paper/accounts/live/orders HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54097 - "POST /test/smoke/price/buy-price HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54099 - "GET /paper/accounts/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54097 - "POST /test/smoke/price/first-close HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54103 - "GET /paper/accounts/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54107 - "POST /paper/accounts/live/orders HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54113 - "GET /paper/accounts/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54115 - "GET /api/bot/status?account_id=live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54097 - "POST /test/smoke/price/sell-price HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54117 - "GET /paper/accounts/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54097 - "POST /test/smoke/price/second-close HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54119 - "GET /paper/accounts/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54123 - "POST /paper/accounts/live/orders HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54097 - "POST /test/smoke/price/exit-price HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54125 - "GET /paper/accounts/live HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [24069]

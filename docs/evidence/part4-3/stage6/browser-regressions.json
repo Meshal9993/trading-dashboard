@@ -1,0 +1,112 @@
+{
+  "part4-2-regression/run-5inm0nay/smoke-result.json": {
+    "result": "PASS",
+    "failure": null,
+    "saved_database_files_unchanged": true,
+    "checked_database_locations": [
+      "default"
+    ],
+    "existing_saved_databases": [
+      "default"
+    ],
+    "offline_feed_workers": {
+      "YAHOO_FEED_ENABLED": "false",
+      "YAHOO_STREAM_ENABLED": "false",
+      "AI_DECISION_PROVIDER": "mock",
+      "AI_TEXT_PROVIDER": "mock",
+      "AI_VISION_PROVIDER": "mock",
+      "AI_REVIEWER_PROVIDER": "mock",
+      "VOICE_PROVIDER": "mock",
+      "VOICE_LIVE_ENABLED": "false",
+      "LIVE_VERIFICATION_ENABLED": "false"
+    }
+  },
+  "stage2-regression/run-tk56n22x/smoke-result.json": {
+    "result": "PASS",
+    "failure": null,
+    "saved_database_files_unchanged": true,
+    "checked_database_locations": [
+      "default"
+    ],
+    "existing_saved_databases": [
+      "default"
+    ],
+    "offline_feed_workers": {
+      "YAHOO_FEED_ENABLED": "false",
+      "YAHOO_STREAM_ENABLED": "false",
+      "AI_DECISION_PROVIDER": "mock",
+      "AI_TEXT_PROVIDER": "mock",
+      "AI_VISION_PROVIDER": "mock",
+      "AI_REVIEWER_PROVIDER": "mock",
+      "VOICE_PROVIDER": "mock",
+      "VOICE_LIVE_ENABLED": "false",
+      "LIVE_VERIFICATION_ENABLED": "false"
+    }
+  },
+  "stage3-regression/run-o1xooalo/smoke-result.json": {
+    "result": "PASS",
+    "failure": null,
+    "saved_database_files_unchanged": true,
+    "checked_database_locations": [
+      "default"
+    ],
+    "existing_saved_databases": [
+      "default"
+    ],
+    "offline_feed_workers": {
+      "YAHOO_FEED_ENABLED": "false",
+      "YAHOO_STREAM_ENABLED": "false",
+      "AI_DECISION_PROVIDER": "mock",
+      "AI_TEXT_PROVIDER": "mock",
+      "AI_VISION_PROVIDER": "mock",
+      "AI_REVIEWER_PROVIDER": "mock",
+      "VOICE_PROVIDER": "mock",
+      "VOICE_LIVE_ENABLED": "false",
+      "LIVE_VERIFICATION_ENABLED": "false"
+    }
+  },
+  "stage4-regression/run-vo2xgku8/smoke-result.json": {
+    "result": "PASS",
+    "failure": null,
+    "saved_database_files_unchanged": true,
+    "checked_database_locations": [
+      "default"
+    ],
+    "existing_saved_databases": [
+      "default"
+    ],
+    "offline_feed_workers": {
+      "YAHOO_FEED_ENABLED": "false",
+      "YAHOO_STREAM_ENABLED": "false",
+      "AI_DECISION_PROVIDER": "mock",
+      "AI_TEXT_PROVIDER": "mock",
+      "AI_VISION_PROVIDER": "mock",
+      "AI_REVIEWER_PROVIDER": "mock",
+      "VOICE_PROVIDER": "mock",
+      "VOICE_LIVE_ENABLED": "false",
+      "LIVE_VERIFICATION_ENABLED": "false"
+    }
+  },
+  "stage5-regression/run-wqdn7spx/smoke-result.json": {
+    "result": "PASS",
+    "failure": null,
+    "saved_database_files_unchanged": true,
+    "checked_database_locations": [
+      "default"
+    ],
+    "existing_saved_databases": [
+      "default"
+    ],
+    "offline_feed_workers": {
+      "YAHOO_FEED_ENABLED": "false",
+      "YAHOO_STREAM_ENABLED": "false",
+      "AI_DECISION_PROVIDER": "mock",
+      "AI_TEXT_PROVIDER": "mock",
+      "AI_VISION_PROVIDER": "mock",
+      "AI_REVIEWER_PROVIDER": "mock",
+      "VOICE_PROVIDER": "mock",
+      "VOICE_LIVE_ENABLED": "false",
+      "LIVE_VERIFICATION_ENABLED": "false"
+    }
+  }
+}

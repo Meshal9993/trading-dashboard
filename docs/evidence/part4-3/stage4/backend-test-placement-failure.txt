@@ -1,0 +1,41 @@
+........................................................................ [ 14%]
+...........................F............................................ [ 29%]
+........................................................................ [ 43%]
+........................................................................ [ 58%]
+........................................................................ [ 73%]
+........................................................................ [ 87%]
+.............................................................            [100%]
+=================================== FAILURES ===================================
+_______ test_pending_bot_order_expires_without_a_new_market_observation ________
+
+tmp_path = PosixPath('/private/var/folders/20/7d6ym4q54q907m_10zpjv1zw0000gn/T/pytest-of-alqufaidi/pytest-33/test_pending_bot_order_expires0')
+
+    def test_pending_bot_order_expires_without_a_new_market_observation(tmp_path):
+        fixture = Workstation(tmp_path / "bot.sqlite3")
+        fixture.seed(); fixture.start()
+        pending = fixture.completed_cross()
+        assert fixture.analyze(pending)["state"] == "order_pending"
+        before_arrivals = fixture.table("observation_arrivals")
+        fixture.now += timedelta(seconds=181)
+        fixture.bot.discover_all()
+        state = fixture.bot.status()
+        assert state["steps"][0]["state"] == "skipped"
+        assert state["account"]["orders"][0]["status"] == "rejected"
+        assert "expired" in state["account"]["orders"][0]["rejection_reason"]
+        assert state["account"]["cash_micros"] == 1_000_000_000 and state["account"]["shares"] == 0
+        assert fixture.table("observation_arrivals") == before_arrivals
+        assert fixture.table("paper_fills") == []
+        fixture.later_price(110)
+>       assert len(fixture.table("paper_orders")) == len(fixture.table("paper_fills")) == 1
+E       AssertionError: assert 1 == 0
+E        +  where 1 = len([(1, 'live', '93add1b9-f6d9-5e2a-9ba8-fbd801856222', 'AAPL', 'buy', 1, ...)])
+E        +    where [(1, 'live', '93add1b9-f6d9-5e2a-9ba8-fbd801856222', 'AAPL', 'buy', 1, ...)] = table('paper_orders')
+E        +      where table = <test_bot.Workstation object at 0x112079160>.table
+E        +  and   0 = len([])
+E        +    where [] = table('paper_fills')
+E        +      where table = <test_bot.Workstation object at 0x112079160>.table
+
+backend/tests/test_bot.py:128: AssertionError
+=========================== short test summary info ============================
+FAILED backend/tests/test_bot.py::test_pending_bot_order_expires_without_a_new_market_observation
+1 failed, 492 passed in 15.26s

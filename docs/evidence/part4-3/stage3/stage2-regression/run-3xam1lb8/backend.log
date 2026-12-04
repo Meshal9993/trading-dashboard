@@ -1,0 +1,32 @@
+INFO:     Started server process [14319]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:51634 (Press CTRL+C to quit)
+INFO:     127.0.0.1:51642 - "GET /health/smoke-ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51646 - "GET /health/smoke-ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51656 - "GET /paper/accounts/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51659 - "WebSocket /ws/candles?symbol=AAPL&timeframe=1m&sma_short=9&sma_long=21" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51662 - "WebSocket /ws/candles?symbol=AAPL&timeframe=1m&sma_short=2&sma_long=3" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     127.0.0.1:51661 - "GET /history?symbol=AAPL&timeframe=1m&dataset=auto&sma_short=2&sma_long=3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51663 - "POST /api/decision-snapshots HTTP/1.1" 201 Created
+INFO:     127.0.0.1:51664 - "GET /api/decision-snapshots/ds_29acbf91d9eec1554c94dfaf7c1d1a2c309722656cded6335ea0094c4a1dc2ed HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51665 - "POST /api/decisions HTTP/1.1" 201 Created
+INFO:     127.0.0.1:51664 - "POST /test/stage2/future HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51666 - "POST /api/vision HTTP/1.1" 201 Created
+INFO:     127.0.0.1:51668 - "POST /api/chat HTTP/1.1" 201 Created
+INFO:     127.0.0.1:51670 - "POST /api/chat HTTP/1.1" 201 Created
+INFO:     127.0.0.1:51672 - "POST /api/chat HTTP/1.1" 201 Created
+INFO:     127.0.0.1:51674 - "POST /api/chat HTTP/1.1" 201 Created
+INFO:     127.0.0.1:51676 - "POST /api/chat HTTP/1.1" 201 Created
+INFO:     127.0.0.1:51664 - "POST /test/stage2/vision-failure HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51678 - "POST /api/vision HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:51664 - "GET /paper/accounts/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51679 - "GET /api/decision-snapshots/ds_29acbf91d9eec1554c94dfaf7c1d1a2c309722656cded6335ea0094c4a1dc2ed HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [14319]

@@ -2,6 +2,7 @@
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { CandlestickSeries, ColorType, createChart, createSeriesMarkers, HistogramSeries, LineSeries } from 'lightweight-charts'
 import { chartData } from '../services/observations'
+import { annotateChartCapture, assertFrozenChartMatch } from '../services/chartCapture'
 
 const props = defineProps({
   mode: { type: String, default: 'live' },
@@ -57,6 +58,24 @@ function render() {
   previous = data
 }
 
+async function captureSnapshot(snapshot) {
+  // This chart instance must be the frozen workstation view, never the live one.
+  const assertMatch = () => assertFrozenChartMatch(snapshot, {
+    mode: props.mode, timeframe: props.timeframe, observations: props.observations, sma: props.sma,
+  })
+  assertMatch()
+  if (!chart?.takeScreenshot) throw new Error('Chart image export is unavailable. Reload the chart and retry.')
+  render()
+  renderSma()
+  chart.timeScale().fitContent()
+  await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+  assertMatch()
+  if (!chart?.takeScreenshot) throw new Error('Chart was closed before capture. Reload the snapshot.')
+  const screenshot = chart.takeScreenshot()
+  assertMatch()
+  return annotateChartCapture(screenshot, snapshot)
+}
+
 onMounted(() => {
   chart = createChart(container.value, {
     autoSize: false, width: container.value.clientWidth, height: container.value.clientHeight,
@@ -89,7 +108,7 @@ watch(() => props.observations, render)
 watch([() => props.observations, () => props.sma], renderSma)
 watch(() => props.timeframe, () => { previous = []; hasData = false; render() })
 onBeforeUnmount(() => { observer?.disconnect(); crossoverMarkers?.detach(); chart?.remove() })
-defineExpose({ fit: () => chart?.timeScale().fitContent() })
+defineExpose({ fit: () => chart?.timeScale().fitContent(), captureSnapshot })
 </script>
 
-<template><div ref="container" class="chart-canvas" role="img" :aria-label="`${mode === 'replay' ? 'Replay · ' : ''}AAPL ${timeframe} OHLC candlesticks and trading volume, Yahoo Finance observations. Unknown volume is not drawn. Times in UTC.`" /></template>
+<template><div ref="container" class="chart-canvas" role="img" :aria-label="`${mode === 'replay' ? 'Replay · ' : mode === 'snapshot' ? 'Frozen snapshot · ' : ''}AAPL ${timeframe} OHLC candlesticks and trading volume, Yahoo Finance observations. Unknown volume is not drawn. Times in UTC.`" /></template>

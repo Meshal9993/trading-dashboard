@@ -1,0 +1,14 @@
+{
+  "branch": "part4-3",
+  "head_unchanged": true,
+  "protected_branches_unchanged": true,
+  "report_unchanged": true,
+  "saved_database_files_unchanged": true,
+  "private_env_ignored": true,
+  "private_env_untracked": true,
+  "private_env_owner_only": true,
+  "publishable_text_files_scanned": 467,
+  "credential_pattern_findings": [],
+  "prohibited_publishable_files": [],
+  "result": "PASS"
+}

@@ -1,0 +1,116 @@
+{
+  "symbol": "AAPL",
+  "started_at_utc": "2026-12-04T03:41:41.694014+00:00",
+  "timeout_seconds": 60.0,
+  "connected": true,
+  "subscription_sent": true,
+  "receipt_verified": true,
+  "quote": {
+    "symbol": "AAPL",
+    "price": 343.93,
+    "source": "yahoo_finance_websocket",
+    "source_timestamp_raw": "1796355701000",
+    "source_timestamp_units": "milliseconds_since_unix_epoch",
+    "source_time_utc": "2026-12-04T03:41:41+00:00",
+    "backend_receipt_time_utc": "2026-12-04T03:41:43.540552+00:00",
+    "source_age_seconds_at_receipt": 2.540552,
+    "freshness": "recent_observation_delay_not_guaranteed",
+    "is_guaranteed_realtime": false,
+    "volume_fields": {},
+    "raw_message": {
+      "id": "AAPL",
+      "price": 343.93,
+      "time": "1796355701000",
+      "exchange": "NMS",
+      "quote_type": 8,
+      "market_hours": 4,
+      "change_percent": -0.8418663,
+      "change": -2.9200134,
+      "price_hint": "2"
+    }
+  },
+  "ignored_messages": 0,
+  "outcome": "timeout_target_not_reached",
+  "cleanup_error": null,
+  "capture_target": 1000,
+  "capture_target_reached": false,
+  "valid_quotes_received": 8,
+  "recording_enabled": true,
+  "recorded_arrivals": [
+    {
+      "observation_id": 5,
+      "arrival_sequence": 5,
+      "disposition": "inserted",
+      "revision": 0
+    },
+    {
+      "observation_id": 6,
+      "arrival_sequence": 6,
+      "disposition": "inserted",
+      "revision": 0
+    },
+    {
+      "observation_id": 7,
+      "arrival_sequence": 7,
+      "disposition": "inserted",
+      "revision": 0
+    },
+    {
+      "observation_id": 8,
+      "arrival_sequence": 8,
+      "disposition": "inserted",
+      "revision": 0
+    },
+    {
+      "observation_id": 9,
+      "arrival_sequence": 9,
+      "disposition": "inserted",
+      "revision": 0
+    },
+    {
+      "observation_id": 10,
+      "arrival_sequence": 10,
+      "disposition": "inserted",
+      "revision": 0
+    },
+    {
+      "observation_id": 11,
+      "arrival_sequence": 11,
+      "disposition": "inserted",
+      "revision": 0
+    },
+    {
+      "observation_id": 12,
+      "arrival_sequence": 12,
+      "disposition": "inserted",
+      "revision": 0
+    }
+  ],
+  "persistence_error": null,
+  "connected_at_utc": "2026-12-04T03:41:41.929572+00:00",
+  "finished_at_utc": "2026-12-04T03:42:41.763392+00:00",
+  "elapsed_seconds_including_cleanup": 60.07,
+  "database_path": "/private/var/folders/20/7d6ym4q54q907m_10zpjv1zw0000gn/T/ist402-stage6b-1o2qukq8/verification.sqlite3",
+  "environment": {
+    "python": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+    "interpreter": "/Users/alqufaidi/Desktop/trading-dashboard/backend/.venv/bin/python",
+    "os": "macOS-26.6-arm64-arm-64bit",
+    "yfinance": "0.2.66",
+    "websockets": "15.0.1"
+  },
+  "command": [
+    "/Users/alqufaidi/Desktop/trading-dashboard/backend/.venv/bin/python",
+    "-m",
+    "backend.app.services.yahoo_stream",
+    "--symbol",
+    "AAPL",
+    "--timeout",
+    "60",
+    "--max-quotes",
+    "1000",
+    "--database",
+    "/var/folders/20/7d6ym4q54q907m_10zpjv1zw0000gn/T/ist402-stage6b-1o2qukq8/verification.sqlite3",
+    "--output",
+    "docs/evidence/part4-3/stage6/preparation/yahoo-capture.json"
+  ]
+}

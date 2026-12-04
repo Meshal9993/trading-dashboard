@@ -1,0 +1,21 @@
+{
+  "between_30_and_60_seconds": true,
+  "duration_seconds": 48.66,
+  "playback_decode": "PASS",
+  "tracks": [
+    {
+      "decode_status": "completed",
+      "decoded_sample_buffers": 1928,
+      "height": 1654,
+      "nominal_frame_rate": 39.59630584716797,
+      "type": "vide",
+      "width": 1718
+    }
+  ],
+  "relative_path": "docs/evidence/part4-3/final-demo.mov",
+  "bytes": 25351042,
+  "sha256": "2c01ea428c924e396de2447f13048718329115393ef0f18d949567c22e221070",
+  "original_content_preserved": true,
+  "verification_method": "macOS AVFoundation full video-track decoding",
+  "audio_tracks": 0
+}

@@ -1,0 +1,6 @@
+Command: backend/.venv/bin/python -m pytest backend/tests/test_decisions.py backend/tests/test_decision_storage.py backend/tests/test_ai_interactions.py backend/tests/test_sma.py backend/tests/test_raw_observations.py -q
+Result captured from the completed test process:
+................................................................... [ 48%]
+........................................................................ [ 97%]
+...                                                                      [100%]
+147 passed in 8.11s

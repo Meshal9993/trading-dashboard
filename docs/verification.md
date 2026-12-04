@@ -990,3 +990,541 @@ returned status 1. Saved database fingerprints matched before and after these
 runs. Local checks also passed all 223 backend tests, 60 frontend tests, and the
 production build.
 [Local startup verification evidence](evidence/part4-2/chrome-startup-fix/)
+
+## Part 4.3 Stage 1 · Frozen decision API
+
+Verified locally on December 3, 2026, on `part4-3`. These are constructed offline
+observations and controlled provider responses, not real Yahoo captures or live
+AI results. Both Yahoo workers are disabled in backend tests; the default model
+boundary is a deterministic mock. No live provider request, paid call, dependency
+installation or saved-account reset was performed. Existing paper-trading tests
+still create orders in disposable databases; Stage 1 analysis creates none.
+
+Command from the repository root:
+
+```sh
+backend/.venv/bin/python -m pytest backend/tests -q
+```
+
+Observed result: **303 passed in 9.93 seconds, zero failures**, including 80 new
+Stage 1 checks: 52 API/integration cases, 17 provider cases and 11 storage/schema
+cases. The existing 223 backend tests remain included in that total.
+
+| Check | Expected | Observed |
+| --- | --- | --- |
+| Frozen upward-crossover example | Completed closes 13, 10, 7, 13, 19; short/long periods 2/3 give 16/13 and an upward crossover | PASS: mock proposes BUY 1; saved account remains $1,000 cash, zero shares, zero orders |
+| HOLD and SELL | HOLD proposes zero shares; downward signal with a constructed four-share account permits SELL 1 | PASS: proposals saved, no cash/share/fill/P&L changes |
+| Strict output validation | Reject unsupported actions, extra fields, malformed output, fractional/string/boolean/unsafe quantities and insufficient cash/position | PASS: schema failures saved as `invalid_output`; unsupported strategy/account proposals saved as `invalid_decision` |
+| Missing/incomplete context | No completed data, insufficient SMA warmup and partially covered higher intervals must not reach the provider | PASS: distinct `missing_market_data` or `incomplete_snapshot` audit statuses; malformed API requests return 422 before analysis |
+| Freshness | Reject old candles, expired snapshots, changes while awaiting a provider and account/replay-cursor changes | PASS: HTTP 409; live candle age checked independently of the 180-second snapshot lifetime |
+| Provider failures | Unavailable/failed provider and bounded timeout produce separate failures without execution | PASS: HTTP 503 / 504 with saved status; private exception text is omitted |
+| Real-provider configuration | Selecting OpenAI, even with a placeholder key, must not send a request | PASS: disabled adapter returns 503; network-send spy records zero calls |
+| Revision and persistence | Existing snapshot stays unchanged; a new capture can contain the later correction; records survive restart | PASS: original close remains 19, newly captured corrected close is 1, original snapshot/decision restored by GET after restart |
+| Replay and future data | Exclude arrivals/revisions beyond the account cursor and future source/receipt timestamps | PASS: replay retains the pre-correction value and saved prefix boundary |
+| Immutability | Reject UPDATE, DELETE and INSERT OR REPLACE of saved evidence | PASS: both snapshot and audit tables enforce guards, including with recursive delete triggers disabled |
+| Read-only trading boundary | Before/after rows in account, order, fill, P&L and market tables remain identical | PASS: only snapshot/audit inserts; every decision response has `read_only=true`, `execution_eligible=false` |
+
+The manual API freezes facts available at capture (`as_of`) and the current
+simulated-account state. The candle's earlier `interval_end` is retained
+separately; this endpoint does not claim to reconstruct the exact account at a
+past candle close. Future automation must supply its own completed-candle
+decision boundary and transactional execution checks. All Stage 1 results are
+proposals only, including a `valid` decision.
+
+Saved file fingerprints before/after the full suite matched for the local SQLite
+database and report.md. Protected `main` and `part4-2` branch heads were unchanged.
+Frontend files were not changed, so frontend/build/browser checks were not rerun
+for this backend-only milestone. Vision, agent review, automation, chatbot and
+voice remain unimplemented. Live model/image/voice verification remains pending
+under the no-paid-call restriction; mock checks do not satisfy those live checks.
+
+[Full backend log](evidence/part4-3/stage1/backend-tests.txt) ·
+[Preservation checks](evidence/part4-3/stage1/preservation-check.json) ·
+[Stage 1 evidence index](evidence/part4-3/stage1/README.md)
+
+## Part 4.3 Stage 2 · Frozen chart analysis and grounded chat
+
+Verified locally on December 3, 2026, on `part4-3`. All market observations,
+model replies and provider failures used here are constructed offline fixtures.
+No live text/vision call was made. Real-provider adapters remain hard-disabled.
+The unit/API tests use disposable SQLite databases; browser fixtures and control
+routes exist exclusively under `backend/tests/evidence/`.
+
+### Final commands and measured results
+
+| Check | Command | Observed |
+| --- | --- | --- |
+| Backend | `backend/.venv/bin/python -m pytest backend/tests -q` | **355 passed in 7.28s**, including the 303 Stage 1/existing tests and 52 new Stage 2 cases |
+| Frontend | `node node_modules/vitest/vitest.mjs run` from `frontend/` | **102 passed in 829ms**, including 42 new Stage 2 cases |
+| Production build | `node node_modules/vite/bin/vite.js build` from `frontend/` | **PASS in 794ms**, 33 modules; JS bundle 323.82 kB / 109.84 kB gzip |
+| Stage 2 browser | `backend/.venv/bin/python scripts/smoke.py --scenario stage2` | **PASS**, actual Vue/Lightweight Charts/FastAPI/SQLite with mock providers |
+| Existing trading browser | `backend/.venv/bin/python scripts/smoke.py` | **PASS**, existing SMA, paper trading, P&L and deterministic backtest assertions |
+
+The local shell has no npm executable. The existing app-bundled Node v24.22.3
+could not load Rollup's native module because of macOS signing restrictions.
+Verification used an ad-hoc signed temporary copy of that installed runtime,
+`/tmp/ist402-stage2-node.qgMM1Y/node`, with the existing Vite/Vitest entry points.
+Browser commands set `SMOKE_NODE` to this copy. The original app runtime and
+project dependencies were unchanged; no runtime, package or browser was
+downloaded or installed. CI's configured Node 22 was not exercised locally.
+
+### Expected versus observed
+
+| Check | Expected | Observed |
+| --- | --- | --- |
+| Frozen chart and Python values | Five completed candles with closes 13, 10, 7, 13, 19; periods 2/3 give SMA 16/13, upward crossover | PASS: snapshot facts, actual chart and saved BUY proposal match |
+| Future-data exclusion | A later fixture candle with close 999 must appear only on the live chart | PASS: live view advanced to six candles; saved snapshot/capture retained five and close 19 |
+| Actual PNG transport | Capture real chart pixels, labels, volume, SMA lines and marker; match snapshot metadata and retained image bytes | PASS: browser decoded 1296×556 PNG with both candle colors; saved PNG SHA-256 `9c126fea018ec4fbe95450bc01a484646c14fc94dec75f27f687badfbc3b70e8`; browser PNG equals SQLite BLOB byte for byte |
+| Vision interpretation | Controlled named action/crossover/evidence must be distinct from Python facts | PASS: mock returns BUY/up/sufficient; malformed, conflicting, unreadable and unsafe interpretations are rejected in API tests |
+| Grounded chat | Cite the selected saved SMA, paper orders, P&L and decision; decline unsupported questions and execution requests | PASS: browser shows SMA 16/13/up, zero orders, flat $0 P&L, saved BUY proposal and refusal to place trades |
+| Nonzero account grounding | A disposable simulated buy of four at $20 gives $920 cash; a completed $25 valuation gives $20 unrealized P&L | PASS: chat's Python answer uses those saved values even when injected interpretation falsely claims $999999; no additional order or accounting changes |
+| Failure handling | Reject invalid/oversized PNGs, mismatches, missing context, malformed/ungrounded replies and unavailable/timed-out providers | PASS: explicit 404/413/422/503/504 states; simulated browser vision outage displays `provider_unavailable` |
+| Historical context and persistence | Later revisions must not change selected evidence; expired snapshots remain readable without relaxing Stage 1 decision checks | PASS: old facts/image/chat survive restart; Stage 1 still rejects expired decision requests |
+| Read-only boundary | Stage 2 creates no orders, fills or P&L entries | PASS: browser SQLite contains zero orders/fills/P&L entries, $1,000 cash and zero shares; API tests compare all market/account rows |
+| Responsive UI | Mobile controls remain readable with no page overflow | PASS: 390px browser viewport, stacked controls wider than 250px and no horizontal overflow; screenshot inspected |
+| Existing trading behavior | Preserve three next-observation fills and backtest outcomes | PASS: regression browser/SQLite confirms $1,025 cash, zero shares, $25 realized/$0 unrealized, and repeatable $988 backtest equity |
+| Isolation and cleanup | Keep saved DB/sidecars, report and protected branches unchanged; stop test servers | PASS: fingerprints and branch heads match; teardown closes the local test ports |
+
+### Earlier attempts and limits
+
+The initial browser launch was blocked by sandbox loopback-port restrictions
+before any server started. An authorized run with local-server access resolved
+that environment issue. The new browser harness initially accessed SMA inputs
+before Vue was ready; a visible-button readiness wait corrected it. Its pixel
+assertion then correctly found no red bodies in the original one-price-per-minute
+fixture. The fixture was expanded to opening/closing observations with both candle
+directions, preserving the exact close/SMA example and keeping the assertion.
+Screenshot review also exposed cramped mobile controls; the layout was stacked
+and a width assertion added. All final checks pass. Earlier failure logs remain
+under the evidence index, separately from the final successful run.
+
+The vision mock **does not recognize images**; it receives the actual PNG and
+mirrors Python-calculated facts. PNG metadata checks establish declared snapshot
+matching, not cryptographic proof against arbitrary forged uploads. Text chat
+uses deterministic evidence topics/templates rather than an unrestricted live
+language model. Free provider interpretations are explicitly unverified; factual
+answers come from Python and saved evidence. Chat is scoped to one selected
+snapshot, not the entire current database or a new market quote. Image/chat may
+read expired historical snapshots; they never authorize execution.
+
+Final parser checks additionally reject non-finite/deeply nested PNG metadata
+and invalid chunk types with audited 422 responses. The retained actual browser
+PNG was revalidated successfully against that final parser; see
+[the measured result](evidence/part4-3/stage2/final-png-validation.json).
+
+Agent review, automated trading and voice remain later stages. No live-provider
+accuracy or hosted CI result is claimed. Nothing was committed or pushed. The
+existing workflow includes the new unit tests/build through its normal commands;
+the additional Stage 2 browser scenario is currently a separate local command.
+
+[Stage 2 evidence index](evidence/part4-3/stage2/README.md) ·
+[Backend log](evidence/part4-3/stage2/backend-tests.txt) ·
+[Frontend log](evidence/part4-3/stage2/frontend-tests.txt) ·
+[Build log](evidence/part4-3/stage2/production-build.txt) ·
+[Final browser/SQLite evidence](evidence/part4-3/stage2/browser/run-tia60n_b/) ·
+[Trading regression](evidence/part4-3/stage2/trading-regression/run-d2_hff9h/) ·
+[Preservation checks](evidence/part4-3/stage2/preservation-check.json)
+
+## Part 4.3 Stage 3 · Independent agent review
+
+Verified locally on December 3, 2026, on `part4-3`. All analyst/reviewer replies,
+market observations, vetoes and outages used here are deterministic offline
+fixtures. No live model, paid API or brokerage connection was used.
+
+### Final results
+
+| Check | Observed result |
+| --- | --- |
+| `backend/.venv/bin/python -m pytest backend/tests -q` | **437 passed in 11.08s**, including the previous 355 and 82 Stage 3 cases (50 review/API/storage, 32 independent-provider cases) |
+| Frontend Vitest entry point | **134 passed in 1.38s**, including the previous 102 and 32 Stage 3 cases |
+| Frontend Vite production build | **PASS in 1.45s**, 35 modules; JavaScript 333.08 kB / 112.26 kB gzip |
+| `backend/.venv/bin/python scripts/smoke.py --scenario stage3` | **PASS**, real Vue/chart/FastAPI/SQLite with controlled mock roles |
+| Existing `--scenario stage2` browser workflow | **PASS**, chart capture, grounded chat, outage, mobile layout and account isolation remain intact |
+
+The shell lacks npm, so frontend commands invoked the installed package entry
+points directly from `frontend/`: `node node_modules/vitest/vitest.mjs run` and
+`node node_modules/vite/bin/vite.js build`. As in Stage 2, `node` was the existing
+temporary signed copy `/tmp/ist402-stage2-node.qgMM1Y/node`, version 24.22.3.
+Smoke commands set `SMOKE_NODE` to it. No dependency, runtime or browser was
+downloaded or installed. Hosted CI/Node 22 was not exercised in this stage.
+
+### Expected versus observed
+
+| Scenario | Expected | Observed |
+| --- | --- | --- |
+| Supported BUY | Frozen close 19, SMA 16/13/up, $1,000 cash; independent approval and Python pass | PASS: final approved, quantity one, no execution authorization |
+| Reviewer veto | A safe analyst proposal remains rejected when the independent reviewer vetoes | PASS: reviewer REJECT, Python validation passed, final rejected; veto recorded separately |
+| Both agents approve an unsafe proposal | BUY 100 at reference close 19 exceeds $1,000 and configured size one; Python must reject | PASS: analyst BUY 100 and reviewer APPROVE retained; Python reports invalid analyst status, size mismatch and insufficient cash; final rejected |
+| HOLD and SELL | Apply the same account/signal/evidence checks to zero-quantity HOLD and supported sales | PASS: API/provider tests cover both actions, insufficient positions and unsupported directions |
+| Strict reply validation | Reject coercions, changed identities/quantities, contradictory verdict/reason, unsupported actions and malformed output | PASS: saved `invalid_output` or final Python rejection; malformed replies cannot become approval |
+| Freshness and current account | Expired/corrupt context, changed cash/positions/orders or replay cursor must reject, including changes during the await | PASS: initial and post-provider checks fail closed even with an approving reviewer |
+| Frozen PNG and corrections | Reuse the same saved image and snapshot after later observations revise current history | PASS: all five browser reviewer calls retain close 19; snapshot retains ten observations while the journal gains an eleventh correction; PNG digest matches vision and review audit |
+| Duplicate and conflicting reviews | One canonical attempt per decision; repeat identical requests without another call; reject changed evidence | PASS: two browser retries add no calls, changed vision selection returns 409; concurrent API test starts one provider call |
+| Unavailable/timeout/invalid provider | Save distinct terminal failures, omit private exception details, and return the saved failure on retry | PASS: API tests cover 503/504/422; browser displays simulated unavailable and malformed-response outcomes |
+| Restart/interruption | Completed audits survive restart; unfinished claims reject without recalling an uncertain provider; late result cannot overwrite recovery | PASS: API restart tests restore exact results and record interrupted receipt as unverified |
+| Immutable audits | Reject UPDATE, DELETE and replacement through either unique review identity | PASS: SQL guards and secondary-unique-ID regression checks preserve the audit |
+| Read-only account | Review makes no order, fill, cash, share or P&L change | PASS: browser SQLite has zero orders/fills/P&L entries, $1,000 cash, zero shares; API tests compare all account/market rows |
+| Visible saved review | Display proposal, reviewer explanation, Python result, timestamps and final status; reload without another model call | PASS: browser reload restores the same review ID; mobile screenshot is readable without page overflow |
+
+The browser recorded five analyst calls and five reviewer calls for five distinct
+decisions. The final review statuses were `approved`, `rejected`, `rejected`,
+`provider_unavailable`, `invalid_output`. Retrying an approval and a provider
+failure did not increase either call count. It exercised a real retained PNG,
+with SHA-256 `9e77ecbe73927654ae958e2edf0945002bfed37ed4bb69f6e0c7c4949b5bb427`.
+Screenshots show constructed prices and role responses, not live-model evidence.
+
+No final automated check failed. The review panel's desktop and 390px mobile
+screenshots were inspected. Saved database/sidecar and report fingerprints, plus
+protected branch heads, match before/after verification. The smoke harness stops
+its processes and removes disposable databases/browser profiles; cleanup probes
+confirm the test loopback ports are closed.
+
+### Limits and remaining work
+
+The reviewer is an independent deterministic mock. The separately configurable
+real reviewer remains hard-disabled; live two-role reasoning and model accuracy
+are unverified. Free explanations are untrusted interpretations; structured
+outputs and Python facts control the result. Existing image provenance limits
+remain unchanged.
+
+One canonical attempt per decision includes failed attempts. A new attempt needs
+a new analyst decision; the combined `review=true` endpoint creates a new analyst
+record per POST. Startup recovery assumes one Uvicorn worker. A previously
+approved audit remains a historical result when reloaded, not a renewed freshness
+check or execution permission. Future simulated automation must recheck state
+inside execution. Automated trading and voice remain unimplemented; no order or
+paper-account execution route was added here. No hosted CI result is claimed
+because nothing was committed or pushed.
+
+[Stage 3 evidence index](evidence/part4-3/stage3/README.md) ·
+[Backend log](evidence/part4-3/stage3/backend-tests.txt) ·
+[Frontend log](evidence/part4-3/stage3/frontend-tests.txt) ·
+[Build log](evidence/part4-3/stage3/production-build.txt) ·
+[Browser and SQLite results](evidence/part4-3/stage3/browser/run-1s164djv/) ·
+[Stage 2 regression](evidence/part4-3/stage3/stage2-regression/run-3xam1lb8/) ·
+[Preservation checks](evidence/part4-3/stage3/preservation-check.json)
+
+## Private backend environment configuration
+
+On December 3, 2026, prepared an ignored local `backend/.env` with a blank
+`OPENAI_API_KEY` and all four model providers set to mock. File permissions are
+0600 and Git confirms the private file is ignored and untracked. The public
+`backend/.env.example` contains no credential. No actual key value was read,
+printed, tested against OpenAI or added to evidence.
+
+The backend already reads process-level OpenAI settings. Since python-dotenv is
+not installed, the explicit `backend/.venv/bin/python -m backend.run --reload`
+launcher loads the private file without a new dependency. It changes only its
+own backend process environment, rejects unsafe file permissions/unknown settings,
+and does no shell expansion. Normal app imports and tests do not load that file.
+
+`backend/.venv/bin/python -m pytest backend/tests/test_environment_security.py -q`
+passed **10 tests in 0.57s** using only disposable files and noncredential
+sentinels. Checks cover private parsing, mock defaults, safe error messages,
+backend-only server arguments, and absence of the sentinel in API responses,
+SQLite audit payloads and captured logs. A production build with a fake
+backend-only environment value passed; that value was absent from client assets
+and build output. Publishable-file scanning, including the blank example, found
+no OpenAI-key patterns. Vue source has no provider-key access or environment dump.
+
+All real-provider adapters remain hard-disabled. The actual key's validity and
+live authentication remain unverified. No dependency was installed, paid call
+made, report changed, commit created or push performed.
+
+## Part 4.3 Stage 4 · Automated simulated trading
+
+Verified locally on December 3, 2026, on `part4-3`. All new market prices and
+vision/analyst/reviewer replies were constructed offline fixtures in disposable
+SQLite databases. Both Yahoo workers were disabled for browser verification;
+all four AI providers were mocks. No live AI, paid API or brokerage was used.
+
+### Test results
+
+| Check | Observed result |
+| --- | --- |
+| Full backend: `backend/.venv/bin/python -m pytest backend/tests -q` | **494 passed in 15.16s**; includes 47 Stage 4 cases and all 447 earlier cases, including private-environment checks |
+| Frontend Vitest | **160 passed**, 14 files, **1.21s**; 26 new bot panel/client cases and all 134 earlier cases |
+| Frontend production build | **PASS in 1.01s**, 38 modules; JavaScript 349.00 kB / 116.61 kB gzip |
+| Stage 4 browser and SQLite checks | **PASS**, final run `browser/run-acoc1c7n`; no uncaught browser errors |
+| Stage 3 review browser regression | **PASS**, `review-regression/run-_6bd09cf`; zero orders/fills, read-only review preserved |
+| Preservation and credential-pattern checks | **PASS**: report, protected branch heads, HEAD and saved SQLite/sidecars unchanged; private environment ignored/untracked/0600; no detected credential patterns or publishable databases/environment files |
+| Test process cleanup | **PASS**: backend/frontend loopback ports for both final browser runs returned connection refused after teardown |
+
+The shell has no npm executable. Installed Vitest/Vite package entry points were
+run directly using the existing signed temporary Node 24.22.3 copy,
+`/tmp/ist402-stage2-node.qgMM1Y/node`; no package, browser or dependency was
+installed. These are the same package commands invoked by `npm test` and
+`npm run build`. The browser command was:
+
+```sh
+SMOKE_NODE=/tmp/ist402-stage2-node.qgMM1Y/node \
+backend/.venv/bin/python scripts/smoke.py --scenario stage4 \
+  --output-dir docs/evidence/part4-3/stage4/browser
+```
+
+### Expected versus observed
+
+| Scenario | Expected | Observed |
+| --- | --- | --- |
+| Explicit Start | Do not trade historical candles already completed at Start; process new eligible completed candles once | PASS: Start baseline, repeated discovery and duplicate Start/analyze cases; 11 unique browser steps |
+| Frozen chart and roles | Same snapshot/PNG across vision, analyst, independent review and order validation | PASS: actual workstation PNG bytes match SQLite; order ownership links both role audits and immutable snapshot |
+| BUY/SELL/HOLD | Require matching crossover and approved action; HOLD/disagreement/veto creates no order | PASS: approved upward BUY/downward SELL filled later; controlled HOLD and reviewer veto created no order |
+| Next observed execution | Known signal price, late observation or unrevealed future tape cannot fill | PASS: queue high-water/cursor tests; later eligible raw observation fills; replay handles tied receipt times by arrival order |
+| Duplicate/reconnect/restart | No repeated provider calls/orders/fills for the same step; preserve completed accounting | PASS: duplicate analyze adds no model calls; stale executor item cannot refill; backend restart retains exactly three instructor fills and stops unfinished work |
+| Stop with pending order | Reject queued bot order before later quote; preserve unrelated manual orders | PASS: fourth browser order rejected by Stop, later price adds no fill; manual-order isolation covered in backend tests |
+| Stop with pending model | Stop remains usable, and late reply cannot submit an order | PASS: browser stops while analyst is blocked, releases reply, observes no fifth order or post-Stop candle evaluation |
+| Unsafe/stale context | Recheck cash, position, quantity, pending orders, snapshot freshness and generation before queue/fill | PASS: API/execution cases reject changed state and stale/unsafe proposals; no-quote pending order expires |
+| Missing image/provider failure | Fail closed on absent/mismatched/timed-out capture, malformed output, unavailability, timeout or interrupted analysis | PASS: terminal skip/interruption audits, no trade; capture expiry also enforced atomically when analyze races the worker |
+| Atomic audit | Fill, balance, P&L and bot outcome commit together; ownership/events immutable | PASS: injected audit failure rolls back all fill effects; UPDATE/DELETE/REPLACE ownership guards tested |
+| Visible controls/accounting | Show Start/Stop, latest explanations/review/Python result, orders and P&L on desktop/mobile | PASS: browser asserts visible fill prices and balances; desktop and 390px mobile screenshots inspected |
+
+### Instructor accounting example
+
+Both backend and browser verification use a controlled scenario to exercise the
+specified accounting, not a claim of strategy profitability. The browser uses
+SMA 1/2, a controlled HOLD at an intermediate upward crossover, and an explicit
+Stop/new Start changing from selling one share to selling the entire position.
+All successful orders still require the matching crossover, independent review
+and a later eligible raw price.
+
+| Event | Expected | Observed |
+| --- | --- | --- |
+| Buy 4 at $100 | $600 cash, 4 shares, $0 total P&L | PASS |
+| Value at $110 | $40 unrealized P&L | PASS |
+| Sell 1 at $110 | $710 cash, 3 shares, $10 realized / $30 unrealized | PASS |
+| Value at $95 | $10 realized / -$15 unrealized / -$5 total | PASS |
+| Sell remaining 3 at $105 | $1,025 cash, 0 shares, $25 realized / $0 unrealized | PASS |
+
+Final browser SQLite checks found three filled orders, one additional
+Stop-rejected pending order, three stopped runs, 11 unique steps and 86 immutable
+events. Exactly one final outcome exists per filled order and links the analyst,
+review and resulting account. The retained chart PNG equals its stored image.
+
+### Corrected verification failures
+
+Two intermediate harness failures are retained as evidence. While adding order
+expiry coverage, an existing duplicate-fill assertion was accidentally placed in
+the new no-fill expiry test; that run had 492 passes and one failure. Moving the
+assertion back to its original case and asserting zero expiry fills fixed the
+test. The Stage 3 browser regression initially populated an input in the old
+document before reload completed. It now waits for the new document and retains
+every original assertion. Its rerun passed. Neither failure was treated as a
+pass or bypassed; the final automated checks above have no failures.
+
+### Limits and remaining verification
+
+Real-provider calls remain hard-disabled and live AI reasoning/vision accuracy
+is unverified. The vision mock reads supplied facts rather than recognizing
+pixels; PNG metadata does not cryptographically attest client pixels. This stage
+does not separately verify new live Yahoo execution or hosted GitHub Actions.
+Nothing was committed or pushed, so no new hosted CI run exists.
+
+This local simulator requires one backend worker and a browser for each new
+frozen PNG. Missing captures expire after 30 seconds; older missed candles are
+skipped, never traded retroactively. Backend restart stops unfinished work and
+requires explicit Start. Account-view changes do not stop an existing run.
+Snapshots and maximum live-candle age use the existing 180-second limits.
+Successful executions are whole-share full fills with zero fees/slippage, no
+liquidity model and no brokerage. Voice remains outside Stage 4.
+
+[Stage 4 evidence index](evidence/part4-3/stage4/README.md) ·
+[Changed-file list](evidence/part4-3/stage4/CHANGED_FILES.md) ·
+[Backend log](evidence/part4-3/stage4/backend-tests.txt) ·
+[Frontend log](evidence/part4-3/stage4/frontend-tests.txt) ·
+[Build log](evidence/part4-3/stage4/production-build.txt) ·
+[Browser result](evidence/part4-3/stage4/browser/run-acoc1c7n/browser-results.json) ·
+[SQLite result](evidence/part4-3/stage4/browser/run-acoc1c7n/database-results.json) ·
+[Preservation checks](evidence/part4-3/stage4/preservation-check.json) ·
+[Cleanup checks](evidence/part4-3/stage4/cleanup-check.json)
+
+## Part 4.3 Stage 5 · Read-only voice
+
+Verified locally December 3, 2026, on `part4-3`. Instructor Prompt 13 was read;
+the owner's no-live/paid-call restriction takes precedence over its requested
+live microphone demonstration. All verification below is deterministic offline
+testing. **No live conversation was heard, no physical microphone/speaker was
+verified, and no OpenAI session was created.**
+
+### Official provider contract
+
+Checked the current official [GPT-Live WebRTC guide](https://developers.openai.com/api/docs/guides/voice-webrtc),
+[model](https://developers.openai.com/api/docs/models/gpt-live-1.1),
+[session events](https://developers.openai.com/api/docs/guides/live-conversations)
+and [delegation guide](https://developers.openai.com/api/docs/guides/live-delegation).
+The prepared adapter uses `gpt-live-1.1` and JSON `session` plus WebRTC `transport`
+at `/v1/live/sessions`, not a legacy Realtime session format. It keeps the project
+key on FastAPI. Responses delegation uses the WebRTC guide's `gpt-5.6-terra`
+example with no tools. Browser readiness waits for `session.started`;
+transcripts use input/output transcript delta events and audio uses media tracks.
+No new package was needed; existing `httpx` handles the gated server exchange.
+
+### Test results
+
+| Check | Observed result |
+| --- | --- |
+| Full backend: `backend/.venv/bin/python -m pytest backend/tests -q` | **578 passed in 20.17s**, including all 494 earlier cases and 84 new voice cases (59 API/lifecycle/privacy/isolation, 25 provider contract) |
+| Frontend Vitest | **208 passed**, 17 files, **1.07s**; 48 new voice cases plus all earlier 160 |
+| Production build | **PASS in 790ms**, 42 modules; JavaScript 366.66 kB / 121.86 kB gzip |
+| Stage 5 Chrome + SQLite | **PASS**, `browser/run-8wetphcx`; actual rendered UI with injected media/peer/provider doubles, zero uncaught browser errors |
+| Existing Stage 4 bot browser regression | **PASS**, `trading-regression/run-lna7in9k`; exactly three fills, $1,025 cash, zero shares, $25 realized P&L |
+
+As in earlier stages, npm is unavailable on PATH. The installed Vitest and Vite
+entry points were run through the existing signed temporary Node 24.22.3 copy
+at `/tmp/ist402-stage2-node.qgMM1Y/node`. No dependency, browser or runtime was
+downloaded/installed. Browser commands set `SMOKE_NODE` to that path and used
+`scripts/smoke.py --scenario stage5` / `--scenario stage4` with separate evidence
+directories. No GitHub Actions run is claimed because nothing was pushed.
+
+### Expected versus observed
+
+| Scenario | Expected | Observed |
+| --- | --- | --- |
+| Default mode | Clear offline label, no microphone, peer or provider connection | PASS: mock panel; zero microphone requests before switching to test-only WebRTC mode |
+| Context grounding | Selected snapshot, analyst/reviewer, calculated SMA and recorded account state remain separate from interpretations | PASS: saved short SMA 16 / long 13 / upward crossover, BUY proposal, approved review; snapshot and account cutoffs labeled |
+| Mock question + follow-up | Answer using the same stored context and identify missing evidence | PASS: SMA/agents answer followed by $1,000 cash, zero shares/fills and explicit unavailable P&L; unknown questions remain unavailable |
+| Attempted spoken/text action | Never place orders or change the bot/account | PASS: mock action request refused; unknown/tool-like data-channel events are inert; all protected SQL rows unchanged |
+| WebRTC sequence | Mic → tracks/channel → offer/local/ICE → backend answer → remote → `session.started` | PASS with injected browser/provider doubles; no `session.start`, visible transcript fragments, simulated remote playback path |
+| Stop and cleanup | Release mic immediately and close tracks/peer/channel/playback/timers, including late startup results | PASS: browser releases all 6 acquired tracks, 6 peers and 6 channels; unit tests cover late permissions/exchange, close acknowledgement and forced cleanup |
+| Permission/connection failures | Safe message, no leaked mic or raw provider exception | PASS: denied permission makes no session provider call; failed answer/setup, network interruption, malformed events and timeouts clean up |
+| Expiry/context/unmount | Do not silently reconnect or retain old microphone/context | PASS: controlled five-minute expiry; selected-snapshot change and Vue unmount release resources; explicit Start required |
+| Immutable context/retries/restart | No later observation/review/account change enters the saved context; no uncertain duplicate provider connection | PASS: API correction/account mutation tests, concurrent requests, cached mock retry, one-shot WebRTC conflict, Stop tombstones and interrupted restart |
+| Existing fills/P&L | Explain actual saved simulator outcomes without changing them | PASS: API fixture records a real simulated BUY/fill and $20 valuation, freezes it separately from the earlier market snapshot; before/after trading rows equal |
+| Provider boundary/privacy | Keep key/SDP/raw exceptions out of responses/audit; strict response/size limits | PASS: HTTP MockTransport verifies documented JSON/header shape; credential sentinels absent from allowlisted response and saved context/audit; malformed/redirect/error/oversize/timeout cases fail closed |
+| Mobile/compatibility | Responsive voice panel; preserve existing bot/decision services | PASS: 390px screenshot without page overflow; full earlier unit suites and Stage 4 browser regression pass |
+
+The browser scenario used seven injected provider calls and seven simulated
+microphone requests, including one denial. It verified all 16 protected
+market/paper/decision/review/bot tables against saved SQL-value hashes. The
+fixture retained ten raw observations/arrival events, two snapshots and one
+analyst/review, with zero orders/fills/P&L/bot rows. Only voice audit tables grew.
+The separate Stage 4 regression supplies the successful automated execution
+compatibility check. Neither scenario used saved private account data.
+
+An initial smoke attempt failed before browser execution because the bundled
+signed Node could not load Rollup's native module under macOS library signing.
+The retained failure is `run-ka2ux5co`. Reusing the already-existing
+signed temporary Node copy resolved the harness startup; no application
+assertion was disabled and no dependency/security setting was changed.
+
+Final review also tightened expiry auditing: when an expired creation retry is
+rejected, the expiry event is retained outside the rolled-back claim transaction.
+A regression test verifies this without requiring an intervening read/question.
+
+The credential scan initially matched explicit synthetic key-shaped strings in
+privacy tests. Those sentinels are now assembled from fragments at runtime,
+preserving their exact test values and redaction assertions. The final scan has
+no matches; all 84 affected voice tests were rerun successfully. The initial
+scan (filenames only, no values) and final targeted log remain in evidence.
+
+### Pending live verification and limits
+
+`VOICE_PROVIDER=mock`, `VOICE_LIVE_ENABLED=false` remain defaults. The private
+backend environment was not read or changed. The prepared voice adapter alone
+has a separate explicit live gate; earlier real analyst/text/vision/reviewer
+adapters remain hard-disabled. No paid call or real brokerage was used.
+
+Real speech recognition/synthesis, factual spoken answers, latency, microphone
+permission behavior on physical devices, network recovery and provider
+availability remain unverified. For an approved future live check, ask the two
+Prompt 13 questions about the selected agents and paper account, compare the
+actual spoken replies to SQLite, then verify microphone release and
+`session.closed`. Record what was actually heard; mock transcripts are not that
+evidence.
+
+The five-minute expiry and backend Stop are local controls. The browser attempts
+graceful provider closure, but missing acknowledgement is explicitly unconfirmed.
+Remote lifetime/final usage/billing, a server watchdog and authenticated public
+deployment remain outside this localhost/offline milestone. Prompts do not
+guarantee speech factuality; provider interpretations stay labeled unverified.
+
+[Stage 5 evidence index](evidence/part4-3/stage5/README.md) ·
+[Changed files](evidence/part4-3/stage5/CHANGED_FILES.md) ·
+[Backend](evidence/part4-3/stage5/backend-tests.txt) ·
+[Frontend](evidence/part4-3/stage5/frontend-tests.txt) ·
+[Build](evidence/part4-3/stage5/production-build.txt) ·
+[Voice browser](evidence/part4-3/stage5/browser/run-8wetphcx/browser-results.json) ·
+[SQL checks](evidence/part4-3/stage5/browser/run-8wetphcx/database-results.json) ·
+[Bot regression](evidence/part4-3/stage5/trading-regression/run-lna7in9k/smoke-result.json) ·
+[Preservation](evidence/part4-3/stage5/preservation-check.json) ·
+[Cleanup](evidence/part4-3/stage5/cleanup-check.json)
+
+## Part 4.3 Stage 6A · Offline provider verification
+
+Measured December 3, 2026 on `part4-3`. No private environment was loaded, no
+OpenAI inference/session was requested, and no paid call or brokerage connection
+was made. Real HTTP adapters were exercised through `httpx.MockTransport`;
+voice supervision used injected WebSocket doubles. The existing Chrome
+regressions use disposable databases and deterministic provider/media fixtures.
+
+| Check | Observed result |
+| --- | --- |
+| Full backend pytest | **715 passed in 24.83s** |
+| Frontend Vitest | **208 passed**, 17 files, **1.05s** |
+| Production build | **PASS in 432ms**, 42 modules |
+| Part 4.2 trading browser workflow | **PASS** |
+| Stage 2 chart/chat browser workflow | **PASS** |
+| Stage 3 independent review browser workflow | **PASS** |
+| Stage 4 bot browser workflow | **PASS**; three fills end at $1,025 cash / $25 realized P&L |
+| Stage 5 voice lifecycle browser workflow | **PASS**; media/provider APIs are doubles, not physical audio |
+| Preservation and credential-pattern scan | **PASS**; report, branch heads and private database/sidecars unchanged; no credential patterns or publishable private database/environment files |
+| Cleanup | **PASS**; all ten test server ports closed |
+
+Commands were the normal backend pytest command and installed Vitest/Vite entry
+points through existing `/tmp/ist402-stage2-node.qgMM1Y/node` (npm is absent on
+PATH). Browser checks used `scripts/smoke.py --scenario` for `part4-2`, `stage2`,
+`stage3`, `stage4` and `stage5`, with `SMOKE_NODE` set to that same existing Node.
+No dependency/browser was installed. No hosted CI run is claimed without a push.
+
+### Expected versus observed
+
+| Scenario | Expected | Observed |
+| --- | --- | --- |
+| Four real-role wire contracts | Supported named choices, exact model/questions, frozen JSON and actual PNG for image roles | PASS: offline HTTP assertions and strict parsing tests |
+| Invalid/refused/duplicate answers | No unsafe response reaches application validation or trading | PASS: safe invalid-output failures; no raw envelopes or private error strings returned |
+| Shared quota | Four attempts total, concurrency one, no retries; fifth request rejected before HTTP | PASS: durable guard tests plus full FastAPI integration through analyst, vision, reviewer and chat routes |
+| Gate/defaults | Normal mock startup makes no model calls; disabled roles preserve prior behavior | PASS: existing tests and new guard/factory tests |
+| Python authority | Model agreement cannot override stale/unsafe account/signal checks | PASS: earlier validation suites retained; integration leaves all paper/market records unchanged |
+| Bot stopped | Verification mode rejects Start and prevents discovery, queue and bot fills | PASS: integration checks stop an existing run and reject new Start; existing bot regression still passes outside verification |
+| Persistence/accounting | Restart cannot reset quotas or erase uncertain cost; immutable accounting and global lease | PASS: isolated SQLite guard tests, including concurrent admission and recovered voice uncertainty |
+| Voice watchdog | Monotonic deadline, server attach/close, no session recreation, bounded events/delegations | PASS with offline sideband/HTTP doubles; Stop, cancellation, late ID, disconnect and restart covered |
+| Closure failure | No assumed provider shutdown or refund | PASS: unknown cost/lease remains reserved until server-confirmed closure |
+| Privacy | No credentials, SDP, audio, transcripts or raw error bodies in evidence/accounting | PASS: sentinel assertions and final publishable-file pattern scan |
+
+The first full run found one compatibility failure: disabled text/vision
+configuration was checked against live-only model rules too early. Factories now
+retain disabled behavior when the shared gate is off. A subsequent run found
+three disabled-exception expectation mismatches and one integration fixture
+inheriting a previous test's literal model setting. Exception classes were made
+consistently fail-closed and the live fixture explicitly configures its model.
+All assertions remain enabled; the final full run passed. The initial measured
+failure log is retained in evidence.
+
+### Readiness and limitations
+
+The implementation is ready for a separately approved, supervised limited test
+after API billing/permissions and an enforced provider spending limit are
+confirmed. Mock defaults remain selected. No live accuracy, image interpretation,
+microphone operation, provider session closure or invoice total is claimed here.
+
+Decisions does not expose `max_output_tokens`. Fixed category/question counts,
+payload/response limits and reported usage checks bound what the application
+accepts; they are not a provider-side hard token cap. Input bounds are
+conservative UTF-8/image estimates, not exact tokenization. Voice delegates have
+a supported 256-token cap, but accumulated provider/delegation charges cannot
+be guaranteed by local accounting. Unknown voice cost remains the full reserved
+budget even after confirmed closure; audit amounts must not be described as an
+invoice. A provider outage may prevent remote termination, leaving further live
+work blocked. Keep one worker, a disposable database and localhost-only access.
+
+The existing three-action BUY/SELL/HOLD contract and separate `/api/vision`
+route remain intentional scope differences from the instructor's five-action,
+combined-route wording. No paper or real brokerage capabilities were added.
+
+[Evidence index](evidence/part4-3/stage6/README.md) ·
+[Files changed](evidence/part4-3/stage6/CHANGED_FILES.md) ·
+[Backend log](evidence/part4-3/stage6/backend-tests.txt) ·
+[Frontend log](evidence/part4-3/stage6/frontend-tests.txt) ·
+[Build log](evidence/part4-3/stage6/production-build.txt) ·
+[Browser summary](evidence/part4-3/stage6/browser-regressions.json) ·
+[Preservation](evidence/part4-3/stage6/preservation-check.json) ·
+[Cleanup](evidence/part4-3/stage6/cleanup-check.json)

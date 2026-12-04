@@ -1,0 +1,71 @@
+INFO:     Started server process [17981]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:52150 (Press CTRL+C to quit)
+INFO:     127.0.0.1:52163 - "GET /health/smoke-ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52172 - "GET /health/smoke-ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52189 - "GET /paper/accounts/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52190 - "GET /api/bot/status?account_id=live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52193 - "WebSocket /ws/candles?symbol=AAPL&timeframe=1m&sma_short=9&sma_long=21" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:52196 - "WebSocket /ws/candles?symbol=AAPL&timeframe=1m&sma_short=2&sma_long=3" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     127.0.0.1:52197 - "POST /api/decision-snapshots HTTP/1.1" 201 Created
+INFO:     127.0.0.1:52195 - "GET /history?symbol=AAPL&timeframe=1m&dataset=auto&sma_short=2&sma_long=3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52205 - "GET /api/decision-snapshots/ds_093948b8e14eba5c719e1b2d998c96e20795cb0ad2031750aaf59b90542c306d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52206 - "POST /api/decisions HTTP/1.1" 201 Created
+INFO:     127.0.0.1:52214 - "POST /api/vision HTTP/1.1" 201 Created
+INFO:     127.0.0.1:52221 - "POST /api/reviews HTTP/1.1" 201 Created
+INFO:     127.0.0.1:52205 - "GET /api/reviews/8bcec29b-c16c-4552-9581-5f09646e29a0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52226 - "GET /test/stage3/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52205 - "GET /api/reviews/8bcec29b-c16c-4552-9581-5f09646e29a0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52228 - "POST /api/reviews HTTP/1.1" 201 Created
+INFO:     127.0.0.1:52205 - "GET /test/stage3/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52226 - "POST /api/reviews HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:52205 - "POST /test/stage3/revise HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52226 - "GET /api/decision-snapshots/ds_093948b8e14eba5c719e1b2d998c96e20795cb0ad2031750aaf59b90542c306d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52205 - "POST /test/stage3/mode/veto HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52230 - "POST /api/decisions HTTP/1.1" 201 Created
+INFO:     127.0.0.1:52232 - "POST /api/reviews HTTP/1.1" 201 Created
+INFO:     127.0.0.1:52205 - "GET /api/reviews/958ec9e9-e419-4ec2-9d14-78a9314b397a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52234 - "GET /api/bot/status?account_id=live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52205 - "POST /test/stage3/mode/unsafe HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52236 - "POST /api/decisions HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:52238 - "POST /api/reviews HTTP/1.1" 201 Created
+INFO:     127.0.0.1:52205 - "GET /api/reviews/1f3636d7-bc8d-4844-9749-7578a3deb7d2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52205 - "POST /test/stage3/mode/unavailable HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52240 - "POST /api/decisions HTTP/1.1" 201 Created
+INFO:     127.0.0.1:52242 - "POST /api/reviews HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:52205 - "GET /api/reviews/7fe8beea-75d5-443b-95d6-928ff54393a4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52250 - "POST /api/reviews HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:52205 - "GET /test/stage3/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52226 - "POST /test/stage3/mode/malformed HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52252 - "POST /api/decisions HTTP/1.1" 201 Created
+INFO:     127.0.0.1:52256 - "POST /api/reviews HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:52205 - "GET /api/reviews/3084bdac-475f-4a4f-8cba-40b651d78356 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52205 - "GET /test/stage3/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52226 - "GET /paper/accounts/live HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     127.0.0.1:52264 - "GET /paper/accounts/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52265 - "GET /api/bot/status?account_id=live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52268 - "WebSocket /ws/candles?symbol=AAPL&timeframe=1m&sma_short=9&sma_long=21" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:52267 - "GET /history?symbol=AAPL&timeframe=1m&dataset=auto&sma_short=9&sma_long=21 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52275 - "GET /api/bot/status?account_id=live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52286 - "GET /api/bot/status?account_id=live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52297 - "GET /api/bot/status?account_id=live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52305 - "GET /api/bot/status?account_id=live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52317 - "GET /api/bot/status?account_id=live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52337 - "GET /api/bot/status?account_id=live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52349 - "GET /api/bot/status?account_id=live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52355 - "GET /api/bot/status?account_id=live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52365 - "GET /api/bot/status?account_id=live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52375 - "GET /api/bot/status?account_id=live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52387 - "GET /api/bot/status?account_id=live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52397 - "GET /api/bot/status?account_id=live HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [17981]

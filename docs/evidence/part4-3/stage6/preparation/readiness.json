@@ -1,0 +1,246 @@
+{
+  "preparation_only": true,
+  "live_tests_authorized": false,
+  "runtime_database": "/var/folders/20/7d6ym4q54q907m_10zpjv1zw0000gn/T/ist402-stage6b-1o2qukq8/verification-recovered.sqlite3",
+  "database_permissions": "0o600",
+  "run_id": "ba987186-585e-4058-9a50-026dcc1d0b1c",
+  "account_id": "5dd3ba73-2c2a-4131-a798-32157b82225d",
+  "raw_observations": 15,
+  "source_policy": "Exact genuine decoded source fields and UTC receipt times preserved; merged by actual receipt time. Sparse subset; original source arrival sequences retained in provenance, isolated sequences documented.",
+  "provenance": [
+    {
+      "evidence": "docs/evidence/part4-1/prompt05/initial-attempt.log",
+      "evidence_sha256": "6bfe54e9fdb33345ba67c28f1d1588df1def0f9d55f5e9b8449b82f34a99cd7a",
+      "location": "quote.raw_message",
+      "original_arrival_sequence": null,
+      "receipt_time_utc": "2026-11-10T18:54:39.996601+00:00",
+      "isolated_arrival_sequence": 1,
+      "source_timestamp_utc": "2026-11-10T18:54:39.000000+00:00"
+    },
+    {
+      "evidence": "docs/evidence/part4-1/prompt05/aapl-subscription.json",
+      "evidence_sha256": "16d1d5eb3b1c116ad3a6ea1cd5ab99ab76378a07a34a55ba73a5e35d243e5707",
+      "location": "quote.raw_message",
+      "original_arrival_sequence": null,
+      "receipt_time_utc": "2026-11-10T18:55:24.992964+00:00",
+      "isolated_arrival_sequence": 2,
+      "source_timestamp_utc": "2026-11-10T18:55:23.000000+00:00"
+    },
+    {
+      "evidence": "docs/evidence/part4-1/prompt06/live-database-check.json",
+      "evidence_sha256": "d8900a9ee801da53619f914bab5cae73f69b73982484e930387b5d997ebd4823",
+      "location": "rows[0]",
+      "original_arrival_sequence": 1,
+      "receipt_time_utc": "2026-11-10T19:02:28.228322+00:00",
+      "isolated_arrival_sequence": 3,
+      "source_timestamp_utc": "2026-11-10T19:02:26.000000+00:00"
+    },
+    {
+      "evidence": "docs/evidence/part4-1/prompt06/live-database-check.json",
+      "evidence_sha256": "d8900a9ee801da53619f914bab5cae73f69b73982484e930387b5d997ebd4823",
+      "location": "rows[1]",
+      "original_arrival_sequence": 2,
+      "receipt_time_utc": "2026-11-10T19:02:29.250476+00:00",
+      "isolated_arrival_sequence": 4,
+      "source_timestamp_utc": "2026-11-10T19:02:26.000000+00:00"
+    },
+    {
+      "evidence": "docs/evidence/part4-1/prompt06/live-database-check.json",
+      "evidence_sha256": "d8900a9ee801da53619f914bab5cae73f69b73982484e930387b5d997ebd4823",
+      "location": "rows[2]",
+      "original_arrival_sequence": 3,
+      "receipt_time_utc": "2026-11-10T19:02:30.275567+00:00",
+      "isolated_arrival_sequence": 5,
+      "source_timestamp_utc": "2026-11-10T19:02:29.000000+00:00"
+    },
+    {
+      "evidence": "docs/evidence/part4-1/prompt08/live-wire-trace.json",
+      "evidence_sha256": "4ba05f8aefd53d3faf0524083125e8b9bd1b6edce3fd1e2ff7b54c1b6d672245",
+      "location": "stored_row",
+      "original_arrival_sequence": 96,
+      "receipt_time_utc": "2026-11-10T20:49:03.435929+00:00",
+      "isolated_arrival_sequence": 6,
+      "source_timestamp_utc": "2026-11-10T20:49:02.000000+00:00"
+    },
+    {
+      "evidence": "docs/evidence/part4-1/prompt08/visible-sqlite-comparison.json",
+      "evidence_sha256": "b0d3e72fec46cd0e564f23fba4084c3e6a1c253fbfaf9e6d6a11797fc71e9c37",
+      "location": "raw_payload",
+      "original_arrival_sequence": 229,
+      "receipt_time_utc": "2026-11-10T20:51:03.511861+00:00",
+      "isolated_arrival_sequence": 7,
+      "source_timestamp_utc": "2026-11-10T20:51:02.000000+00:00"
+    },
+    {
+      "evidence": "docs/evidence/part4-3/stage6/preparation/yahoo-capture.json",
+      "evidence_sha256": "5ee133b250519c72790e5574802c8e946049d8e1e676383f70a316bd4d9502e6",
+      "location": "SQLite recording from bounded capture; original database retained",
+      "original_arrival_sequence": 5,
+      "receipt_time_utc": "2026-12-04T03:41:43.540552+00:00",
+      "isolated_arrival_sequence": 8,
+      "source_timestamp_utc": "2026-12-04T03:41:41.000000+00:00"
+    },
+    {
+      "evidence": "docs/evidence/part4-3/stage6/preparation/yahoo-capture.json",
+      "evidence_sha256": "5ee133b250519c72790e5574802c8e946049d8e1e676383f70a316bd4d9502e6",
+      "location": "SQLite recording from bounded capture; original database retained",
+      "original_arrival_sequence": 6,
+      "receipt_time_utc": "2026-12-04T03:41:59.442306+00:00",
+      "isolated_arrival_sequence": 9,
+      "source_timestamp_utc": "2026-12-04T03:41:57.000000+00:00"
+    },
+    {
+      "evidence": "docs/evidence/part4-3/stage6/preparation/yahoo-capture.json",
+      "evidence_sha256": "5ee133b250519c72790e5574802c8e946049d8e1e676383f70a316bd4d9502e6",
+      "location": "SQLite recording from bounded capture; original database retained",
+      "original_arrival_sequence": 7,
+      "receipt_time_utc": "2026-12-04T03:42:06.451946+00:00",
+      "isolated_arrival_sequence": 10,
+      "source_timestamp_utc": "2026-12-04T03:42:04.000000+00:00"
+    },
+    {
+      "evidence": "docs/evidence/part4-3/stage6/preparation/yahoo-capture.json",
+      "evidence_sha256": "5ee133b250519c72790e5574802c8e946049d8e1e676383f70a316bd4d9502e6",
+      "location": "SQLite recording from bounded capture; original database retained",
+      "original_arrival_sequence": 8,
+      "receipt_time_utc": "2026-12-04T03:42:13.441949+00:00",
+      "isolated_arrival_sequence": 11,
+      "source_timestamp_utc": "2026-12-04T03:42:11.000000+00:00"
+    },
+    {
+      "evidence": "docs/evidence/part4-3/stage6/preparation/yahoo-capture.json",
+      "evidence_sha256": "5ee133b250519c72790e5574802c8e946049d8e1e676383f70a316bd4d9502e6",
+      "location": "SQLite recording from bounded capture; original database retained",
+      "original_arrival_sequence": 9,
+      "receipt_time_utc": "2026-12-04T03:42:17.427069+00:00",
+      "isolated_arrival_sequence": 12,
+      "source_timestamp_utc": "2026-12-04T03:42:16.000000+00:00"
+    },
+    {
+      "evidence": "docs/evidence/part4-3/stage6/preparation/yahoo-capture.json",
+      "evidence_sha256": "5ee133b250519c72790e5574802c8e946049d8e1e676383f70a316bd4d9502e6",
+      "location": "SQLite recording from bounded capture; original database retained",
+      "original_arrival_sequence": 10,
+      "receipt_time_utc": "2026-12-04T03:42:18.456105+00:00",
+      "isolated_arrival_sequence": 13,
+      "source_timestamp_utc": "2026-12-04T03:42:16.000000+00:00"
+    },
+    {
+      "evidence": "docs/evidence/part4-3/stage6/preparation/yahoo-capture.json",
+      "evidence_sha256": "5ee133b250519c72790e5574802c8e946049d8e1e676383f70a316bd4d9502e6",
+      "location": "SQLite recording from bounded capture; original database retained",
+      "original_arrival_sequence": 11,
+      "receipt_time_utc": "2026-12-04T03:42:22.687077+00:00",
+      "isolated_arrival_sequence": 14,
+      "source_timestamp_utc": "2026-12-04T03:42:20.000000+00:00"
+    },
+    {
+      "evidence": "docs/evidence/part4-3/stage6/preparation/yahoo-capture.json",
+      "evidence_sha256": "5ee133b250519c72790e5574802c8e946049d8e1e676383f70a316bd4d9502e6",
+      "location": "SQLite recording from bounded capture; original database retained",
+      "original_arrival_sequence": 12,
+      "receipt_time_utc": "2026-12-04T03:42:28.493825+00:00",
+      "isolated_arrival_sequence": 15,
+      "source_timestamp_utc": "2026-12-04T03:42:27.000000+00:00"
+    }
+  ],
+  "bot_running": false,
+  "bot_start_http_status": 409,
+  "bot_start_rejection": "verification_mode",
+  "quota": {
+    "enabled": true,
+    "run_id": "ba987186-585e-4058-9a50-026dcc1d0b1c",
+    "budget_usd": "1",
+    "accounted_usd": "0",
+    "remaining_usd": "1",
+    "nonvoice_attempts": 0,
+    "voice_attempts": 0,
+    "active": false,
+    "requests": []
+  },
+  "providers": "mock during preparation; live overrides deferred until explicit approval",
+  "feeds_enabled": false,
+  "paid_calls": 0,
+  "voice_sessions": 0,
+  "billing_balance": "unverified: billing dashboard requires sign-in",
+  "provider_enforced_spend_limit": "unverified",
+  "private_databases_unchanged": true,
+  "report_unchanged": true,
+  "branch_heads_unchanged": true,
+  "previous_runtime_database": "/var/folders/20/7d6ym4q54q907m_10zpjv1zw0000gn/T/ist402-stage6b-1o2qukq8/verification.sqlite3",
+  "regular_session_recovered_observations": 7,
+  "new_overnight_observations": 8,
+  "replay_cursor": 7,
+  "provenance_file": "recovered-observations.json",
+  "previous_snapshot_blocker": {
+    "status": "incomplete_snapshot",
+    "reason": "Not enough completed candles for both SMA periods"
+  },
+  "snapshot": {
+    "snapshot_id": "ds_88903a4a2c08e7d33a30a7cc2d47e3697b2a97a0748dd6a72f1db04e5f1ff01d",
+    "file": "snapshot.json",
+    "created_at": "2026-12-04T03:44:05.095521+00:00",
+    "expires_at": "2026-12-04T03:47:05.095521+00:00",
+    "market_cutoff": "2026-11-10T20:51:03.511861+00:00",
+    "timeframe": "1m",
+    "completed_candles": 4,
+    "short_period": 2,
+    "long_period": 3,
+    "short_sma": 348.8375,
+    "long_sma": 348.60833333333335,
+    "crossover": null,
+    "validation": "eligible at actual creation time; fixed historical replay cursor",
+    "chart_png": "frozen-chart.png",
+    "chart_sha256": "6984368088b7f2efe7d52f7614a42b7c5633016fab14eecf03cd8e3f0d8cfbeb",
+    "chart_dimensions": {
+      "width": 582,
+      "height": 478
+    },
+    "refresh_required_before_paid_decision": true
+  },
+  "limitations": [
+    "No genuine crossover in recovered data; HOLD/no-crossover verification only.",
+    "Sparse sampled minutes with large gaps; not a continuous 1-minute recording. SMA uses available completed candles.",
+    "SMA 3/5 unavailable: only four completed recovered minutes. Selected verification periods are explicitly 2/3.",
+    "One adjacent recovered minute has calculated volume 29894; other frozen volumes remain unknown (null) from missing/ambiguous baselines or gaps. No invented volume.",
+    "Eight new overnight quotes are outside regular sessions and excluded from this snapshot.",
+    "Snapshot expires after 180 seconds; refresh snapshot and recapture matching PNG immediately before analyst/reviewer live verification."
+  ],
+  "data_readiness": "READY for sparse historical HOLD/no-crossover verification with explicitly selected SMA 2/3; genuine crossover verification remains pending",
+  "sma_3_5_ready": false,
+  "genuine_crossover_verified": false,
+  "yahoo_capture_authorized": true,
+  "paid_openai_tests_authorized": false,
+  "yahoo_capture": {
+    "file": "yahoo-capture.json",
+    "duration_seconds": 60.07,
+    "connected": true,
+    "subscription_sent": true,
+    "received_messages": 8,
+    "market_hours_field": 4,
+    "regular_session_observations": 0,
+    "outcome": "timeout_target_not_reached",
+    "cli_exit_code": 1,
+    "capture_target": 1000,
+    "cleanup_error": null,
+    "persistence_error": null
+  },
+  "chart_capture": {
+    "source": "Actual existing Vue/TradingView frozen chart, no image editing",
+    "browser_viewport": {
+      "width": 680,
+      "height": 1000
+    },
+    "mock_vision_checks": 3,
+    "provider_http": "forbidden during capture",
+    "screenshot": "snapshot-workspace.png"
+  },
+  "tests": {
+    "backend": "147 passed in 8.11s",
+    "log": "backend-tests.log",
+    "browser_and_snapshot": "data-snapshot-check.json",
+    "request_size": "request-size-check.json"
+  },
+  "data_checks": "data-snapshot-check.json",
+  "request_bound_checks": "request-size-check.json"
+}

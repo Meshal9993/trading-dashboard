@@ -1,0 +1,191 @@
+{
+  "result": "PASS",
+  "fills": [
+    {
+      "side": "sell",
+      "quantity": 3,
+      "price_micros": 105000000
+    },
+    {
+      "side": "sell",
+      "quantity": 1,
+      "price_micros": 110000000
+    },
+    {
+      "side": "buy",
+      "quantity": 4,
+      "price_micros": 100000000
+    }
+  ],
+  "final_cash_micros": 1025000000,
+  "shares": 0,
+  "realized_micros": 25000000,
+  "unrealized_micros": 0,
+  "duplicate_model_calls_prevented": true,
+  "unique_candle_steps": 11,
+  "veto_prevented_order": true,
+  "hold_prevented_order": true,
+  "pending_order_stopped": true,
+  "pending_model_stopped": true,
+  "stopped_candle_not_evaluated": true,
+  "orders": 4,
+  "cancelled_step_id": "22cd14d6-33e7-4d52-a3bc-5d8ec4261629",
+  "close_step_id": "4c972d7c-9cde-4580-a7ea-c10ea99506a3",
+  "mock_provider_stats": {
+    "analyst_calls": [
+      {
+        "minute": 2,
+        "snapshot_id": "ds_9694001959b6aeb067623166ecef3c62014def019e6767c51cdb3694caadc1dc"
+      },
+      {
+        "minute": 3,
+        "snapshot_id": "ds_8cd8d67499cb10385d5614bd3d10b35c38f2a030513ab1e4dcdc21ef7459b77f"
+      },
+      {
+        "minute": 4,
+        "snapshot_id": "ds_5f151c92cc3d728038eeba4e83121ef457f04ab0b3b26d6ee147b70f0629d318"
+      },
+      {
+        "minute": 5,
+        "snapshot_id": "ds_1cdaad5e3a26ef30d6497675c01151d4d73185724be6ae521c11569f19cfdacb"
+      },
+      {
+        "minute": 6,
+        "snapshot_id": "ds_d74ad09eba0e604b6fa332ca8b539e55a5aa6f5c687e69aae5cff55e669e3b43"
+      },
+      {
+        "minute": 7,
+        "snapshot_id": "ds_060083227f11ef32fb33b45c4941a6e848a8fac52bd288d58f790fe39af32644"
+      },
+      {
+        "minute": 8,
+        "snapshot_id": "ds_72287e760289f501a7192c1ab2645072acb36bd89283e54f20e03ad3a67a7d49"
+      },
+      {
+        "minute": 9,
+        "snapshot_id": "ds_4f76b4dcec7f6e86e516b3c0649fd6db5dcde9f140cf349c4a3778965678257e"
+      },
+      {
+        "minute": 10,
+        "snapshot_id": "ds_190d137b1277f314bccbf25e62e472c1173af87b23f85dffa682bdf49ec05618"
+      },
+      {
+        "minute": 11,
+        "snapshot_id": "ds_d7b9b151d118544a23aa88cf86d5c8c236775aa45fc14219e81cb2f84fafba9b"
+      },
+      {
+        "minute": 12,
+        "snapshot_id": "ds_51bd20361b435dacac93a2715b6e1c88edacb684e57f8c246edb2ffc81d2a2ed"
+      }
+    ],
+    "reviewer_calls": [
+      {
+        "minute": 2,
+        "decision_id": "cb92f561-f228-43e7-8146-1dc5e9ad772a"
+      },
+      {
+        "minute": 3,
+        "decision_id": "62d42627-b452-4d10-ae49-bdd29b061290"
+      },
+      {
+        "minute": 4,
+        "decision_id": "9b2d44b4-aef0-4f33-890e-7eac777c3da2"
+      },
+      {
+        "minute": 5,
+        "decision_id": "9ec97ee2-a360-4c2f-a1a6-9f78e5422da9"
+      },
+      {
+        "minute": 6,
+        "decision_id": "854d0533-7c00-4e91-985d-51bad783f45a"
+      },
+      {
+        "minute": 7,
+        "decision_id": "fb360bc1-00f9-4fc2-a92c-c37710fca89c"
+      },
+      {
+        "minute": 8,
+        "decision_id": "5e1f75b0-4e4c-4a34-9d17-4d012d303bc6"
+      },
+      {
+        "minute": 9,
+        "decision_id": "eeca9da2-5e2a-494d-a219-eb436562dac9"
+      },
+      {
+        "minute": 10,
+        "decision_id": "7ef2e8a2-9fbe-45a4-9c09-946dce614cbf"
+      },
+      {
+        "minute": 11,
+        "decision_id": "7c88772a-6893-4995-aad5-0962ce38cf58"
+      }
+    ],
+    "vision_calls": [
+      {
+        "minute": 2,
+        "snapshot_id": "ds_9694001959b6aeb067623166ecef3c62014def019e6767c51cdb3694caadc1dc"
+      },
+      {
+        "minute": 3,
+        "snapshot_id": "ds_8cd8d67499cb10385d5614bd3d10b35c38f2a030513ab1e4dcdc21ef7459b77f"
+      },
+      {
+        "minute": 4,
+        "snapshot_id": "ds_5f151c92cc3d728038eeba4e83121ef457f04ab0b3b26d6ee147b70f0629d318"
+      },
+      {
+        "minute": 5,
+        "snapshot_id": "ds_1cdaad5e3a26ef30d6497675c01151d4d73185724be6ae521c11569f19cfdacb"
+      },
+      {
+        "minute": 6,
+        "snapshot_id": "ds_d74ad09eba0e604b6fa332ca8b539e55a5aa6f5c687e69aae5cff55e669e3b43"
+      },
+      {
+        "minute": 7,
+        "snapshot_id": "ds_060083227f11ef32fb33b45c4941a6e848a8fac52bd288d58f790fe39af32644"
+      },
+      {
+        "minute": 8,
+        "snapshot_id": "ds_72287e760289f501a7192c1ab2645072acb36bd89283e54f20e03ad3a67a7d49"
+      },
+      {
+        "minute": 9,
+        "snapshot_id": "ds_4f76b4dcec7f6e86e516b3c0649fd6db5dcde9f140cf349c4a3778965678257e"
+      },
+      {
+        "minute": 10,
+        "snapshot_id": "ds_190d137b1277f314bccbf25e62e472c1173af87b23f85dffa682bdf49ec05618"
+      },
+      {
+        "minute": 11,
+        "snapshot_id": "ds_d7b9b151d118544a23aa88cf86d5c8c236775aa45fc14219e81cb2f84fafba9b"
+      },
+      {
+        "minute": 12,
+        "snapshot_id": "ds_51bd20361b435dacac93a2715b6e1c88edacb684e57f8c246edb2ffc81d2a2ed"
+      }
+    ],
+    "blocked_analyst": false,
+    "delivered_events": [
+      "up-signal",
+      "buy-fill",
+      "value110",
+      "down-signal",
+      "partial-fill",
+      "value95",
+      "recross-hold",
+      "close-signal",
+      "close-fill",
+      "veto-signal",
+      "flat-down",
+      "pending-buy",
+      "after-stop-price",
+      "flat-down-again",
+      "blocked-buy",
+      "after-second-stop-price",
+      "stopped-candle"
+    ]
+  },
+  "uncaught_browser_errors": []
+}
